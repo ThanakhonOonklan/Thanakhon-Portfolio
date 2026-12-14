@@ -33,6 +33,28 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: SITE_CONFIG.title,
+    title: 'Thanakhon Oonklan | Full Stack Developer',
+    description: SITE_CONFIG.description,
+    locale: 'en_US',
+    images: [
+      {
+        url: '/images/profile/profile-3.jpg',
+        width: 600,
+        height: 800,
+        alt: 'Thanakhon Oonklan',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Thanakhon Oonklan | Full Stack Developer',
+    description: SITE_CONFIG.description,
+    images: ['/images/profile/profile-3.jpg'],
+  },
 };
 
 export default function RootLayout({

@@ -33,7 +33,7 @@ export default function About() {
   const { isEN } = useLocale();
   
   const currentYear = new Date().getFullYear();
-  const years = [2026, 2025];
+  const years = [currentYear, currentYear - 1];
 
   return (
     <section

@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLocale, useTranslation } from '@/hooks';
+import { projects } from '@/data/projects';
+import en from '@/messages/en.json';
 import {
   NavigationMenu,
   NavigationMenuList,
@@ -21,28 +23,21 @@ interface NavItemConfig {
   subItems?: SubMenuItem[];
 }
 
+// Sub-menu entries come from the real data so anchors can't drift from the sections.
+const projectSubItems: SubMenuItem[] = projects.slice(0, 4).map((p) => ({
+  title: p.title.split(':')[0],
+  href: `#project-${p.id}`,
+}));
+
+const experienceSubItems: SubMenuItem[] = en.experience.items.map((item, i) => ({
+  title: item.role.split('— ').pop() as string,
+  href: `#experience-${i}`,
+}));
+
 const navConfig: NavItemConfig[] = [
   { name: 'About', href: '#about' },
-  {
-    name: 'Projects',
-    href: '#projects',
-    subItems: [
-      { title: 'RalphGuard', href: '#project-5' },
-      { title: 'Thinking Skills Games for Kids', href: '#project-1' },
-      { title: 'IoT Equipment System', href: '#project-2' },
-      { title: 'ESP32 Robot Controller', href: '#project-3' },
-    ],
-  },
-  {
-    name: 'Experience',
-    href: '#experience',
-    subItems: [
-      { title: 'Industrial Robot Control', href: '#experience-0' },
-      { title: 'Robotics Engineering', href: '#experience-1' },
-      { title: 'Freelance Full Stack Developer', href: '#experience-2' },
-      { title: 'Footstep Piezoelectric Energy Harvesting', href: '#experience-3' },
-    ],
-  },
+  { name: 'Projects', href: '#projects', subItems: projectSubItems },
+  { name: 'Experience', href: '#experience', subItems: experienceSubItems },
   { name: 'Other Skills', href: '#other-skills' },
   { name: 'Skills', href: '#skills' },
   { name: 'Certificates', href: '#certificates' },

@@ -6,6 +6,9 @@ import { gsap } from 'gsap';
 import { registerGSAP } from '@/lib/gsap';
 import { PortraitFallback } from '@/components/ui';
 
+const SPOTLIGHT_MASK =
+  'radial-gradient(circle 280px at var(--mx, -1000px) var(--my, -1000px), black 35%, transparent 100%)';
+
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const nameRef = useRef<HTMLDivElement>(null);
@@ -13,8 +16,8 @@ export default function Hero() {
   const scrollIndicatorRef = useRef<HTMLDivElement>(null);
   const [imgError, setImgError] = useState(false);
 
-  // Spotlight Mouse Coordinates (relative to textContainerRef)
-  const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
+  // Spotlight position lives in CSS variables (no React re-render per pointer move)
+  const spotlightRef = useRef<HTMLSpanElement>(null);
   const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
@@ -52,10 +55,8 @@ export default function Hero() {
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (!textContainerRef.current) return;
     const rect = textContainerRef.current.getBoundingClientRect();
-    setMousePos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
+    spotlightRef.current?.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    spotlightRef.current?.style.setProperty('--my', `${e.clientY - rect.top}px`);
     setIsHovered(true);
   };
 
@@ -96,17 +97,18 @@ export default function Hero() {
           </h1>
 
           {/* Spotlight Layer: Perfectly Aligned Pixel-for-Pixel with Base Layer */}
-          <h1
+          <span
+            ref={spotlightRef}
             aria-hidden="true"
             className="hero-background-name-spotlight absolute inset-0 font-en-heading tracking-wide uppercase whitespace-nowrap text-transparent transition-opacity duration-300 pointer-events-none block select-none"
             style={{
               opacity: isHovered ? 1 : 0,
-              maskImage: `radial-gradient(circle 280px at ${mousePos.x}px ${mousePos.y}px, black 35%, transparent 100%)`,
-              WebkitMaskImage: `radial-gradient(circle 280px at ${mousePos.x}px ${mousePos.y}px, black 35%, transparent 100%)`,
+              maskImage: SPOTLIGHT_MASK,
+              WebkitMaskImage: SPOTLIGHT_MASK,
             }}
           >
             THANAKHON OONKLAN
-          </h1>
+          </span>
         </div>
       </div>
 

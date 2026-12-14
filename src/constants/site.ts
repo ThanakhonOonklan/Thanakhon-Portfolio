@@ -15,7 +15,7 @@ export const SOCIAL_LINKS = {
   linkedin: 'https://www.linkedin.com/in/thanakhon-oonklan-431766292/',
   facebook: 'https://www.facebook.com/thanakhon.oonklan',
   instagram: 'https://www.instagram.com/jtnk__/',
-  email: 'mailto:thanakhon.oonklan@gmail.com',
+  email: 'mailto:thanakhonyocj@gmail.com',
 } as const;
 
 export const PERSONAL_INFO = {
