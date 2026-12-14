@@ -11,3 +11,4 @@ export {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from './navigation-menu';
+export { default as LanguageSwitcher } from './language-switcher';

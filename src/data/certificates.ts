@@ -2,6 +2,20 @@ import { Certificate } from '@/types';
 
 export const certificates: Certificate[] = [
   {
+    id: 9,
+    title: 'AI Career Readiness Training',
+    organization: 'ASEAN Foundation (supported by LinkedIn)',
+    year: '21/10/2026',
+    imageUrl: '/images/certificates/linkedin.jpg',
+  },
+  {
+    id: 8,
+    title: '2026 Sea x OpenAI Regional Codex Hackathon Thailand',
+    organization: 'Sea (Thailand) x OpenAI',
+    year: '2026',
+    imageUrl: '/images/certificates/Thanakhon Oonklan.webp',
+  },
+  {
     id: 1,
     title: 'The 28th National Software Contest (NSC 2026)',
     organization: 'NSTDA & NRCT',

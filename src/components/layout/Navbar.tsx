@@ -7,6 +7,7 @@ import {
   NavigationMenu,
   NavigationMenuList,
   NavigationMenuItem,
+  LanguageSwitcher,
 } from '@/components/ui';
 
 interface SubMenuItem {
@@ -45,6 +46,7 @@ const navConfig: NavItemConfig[] = [
   { name: 'Other Skills', href: '#other-skills' },
   { name: 'Skills', href: '#skills' },
   { name: 'Certificates', href: '#certificates' },
+  { name: 'Visitor Notes', href: '#visitor-notes' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -56,7 +58,7 @@ export default function Navbar() {
   const router = useRouter();
 
   const { t } = useTranslation();
-  const { locale, setLocale, isEN } = useLocale();
+  const { isEN } = useLocale();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -86,10 +88,6 @@ export default function Navbar() {
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  };
-
-  const toggleLocale = () => {
-    setLocale(locale === 'en' ? 'th' : 'en');
   };
 
   return (
@@ -198,17 +196,7 @@ export default function Navbar() {
 
         {/* Right: Language Switcher + Mobile Hamburger */}
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* Language Switcher (Borderless & Clean) */}
-          <button
-            onClick={toggleLocale}
-            className="px-2 py-1 bg-transparent text-white/40 hover:text-[#F28CA6] text-[11px] sm:text-[12px] font-semibold tracking-wider transition-all duration-300 flex items-center gap-1.5 cursor-pointer"
-            style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
-            aria-label="Toggle language"
-          >
-            <span className={locale === 'en' ? 'text-white font-bold' : 'text-white/30'}>EN</span>
-            <span className="text-white/20 text-[10px]">|</span>
-            <span className={locale === 'th' ? 'text-white font-bold' : 'text-white/30'}>TH</span>
-          </button>
+          <LanguageSwitcher />
 
           {/* Mobile Menu Hamburger */}
           <button

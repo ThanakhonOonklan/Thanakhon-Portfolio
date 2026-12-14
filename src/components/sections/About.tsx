@@ -5,6 +5,7 @@ import { useTranslation, useLocale } from '@/hooks';
 import dynamic from 'next/dynamic';
 import { PortraitFallback } from '@/components/ui';
 import Image from 'next/image';
+import { certificates } from '@/data/certificates';
 
 const GitHubCalendar = dynamic(
   () => import('react-github-calendar').then((mod) => mod.GitHubCalendar),
@@ -154,7 +155,7 @@ export default function About() {
                   className="font-en-body text-lg sm:text-xl font-bold text-white"
                   style={{ fontFamily: 'var(--font-body)' }}
                 >
-                  {t('about.stat_certificates_val')}
+                  {certificates.length}
                 </span>
               </div>
 

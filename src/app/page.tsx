@@ -9,6 +9,7 @@ import {
   Skills,
   Certificates,
   About,
+  VisitorNotes,
   Contact,
 } from '@/components/sections';
 
@@ -28,6 +29,7 @@ export default function Home() {
           <OtherSkills />
           <Skills />
           <Certificates />
+          <VisitorNotes />
           <Contact />
         </div>
       </div>

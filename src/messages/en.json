@@ -12,6 +12,7 @@
     "skills": "Tech Stack",
     "certificates": "Certificates",
     "about": "About",
+    "visitor_notes": "Visitor Notes",
     "contact": "Contact",
     "hire_me": "Get In Touch"
   },
@@ -147,6 +148,29 @@
   "certificates": {
     "label": "Certifications",
     "title": "CERTIFICATES"
+  },
+  "visitor_notes": {
+    "label": "05 — PUBLIC LOG",
+    "title": "Visitor Notes",
+    "desc": "Leave a public note, question, or feedback. Visible to everyone visiting this portfolio.",
+    "panel_label": "VISITOR NOTES",
+    "name_label": "NAME",
+    "name_ph": "Your name",
+    "text_label": "COMMENT",
+    "text_ph": "Share a thought, feedback, or question...",
+    "submit": "Post Comment",
+    "sending": "Posting...",
+    "success": "Your comment is now live.",
+    "entries": "Entries",
+    "empty": "No notes yet. Be the first to leave one.",
+    "loading": "Loading notes...",
+    "load_error": "Could not load notes right now.",
+    "err_invalid": "Please enter a name (max 40) and a comment (max 500).",
+    "err_link": "Links are not allowed in notes.",
+    "err_blocked": "Your note contains words that are not allowed.",
+    "err_rate": "Too many notes. Please try again later.",
+    "err_dup": "You already posted this note.",
+    "err_server": "Something went wrong. Please try again."
   },
   "contact": {
     "label": "Get In Touch",

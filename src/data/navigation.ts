@@ -7,5 +7,6 @@ export const navItems: NavItem[] = [
   { name: 'Other Skills', href: '#other-skills' },
   { name: 'Skills', href: '#skills' },
   { name: 'Certificates', href: '#certificates' },
+  { name: 'Visitor Notes', href: '#visitor-notes' },
   { name: 'Contact', href: '#contact' },
 ];
