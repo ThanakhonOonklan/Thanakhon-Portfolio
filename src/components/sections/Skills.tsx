@@ -24,11 +24,11 @@ export default function Skills() {
 
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2 gsap-reveal">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2">
             {t('skills_section.label')}
           </span>
           <h2
-            className="font-en-heading text-[36px] sm:text-[48px] md:text-[56px] tracking-wide text-white leading-[1.05] uppercase gsap-reveal"
+            className="font-en-heading text-[36px] sm:text-[48px] md:text-[56px] tracking-wide text-white leading-[1.05] uppercase"
             style={{ fontFamily: 'var(--font-heading)' }}
           >
             {t('skills_section.title')}
@@ -45,7 +45,7 @@ export default function Skills() {
             <span className="w-8 sm:w-12 h-px bg-white/10" />
           </div>
 
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-8 sm:gap-x-8 sm:gap-y-10 lg:gap-x-10 lg:gap-y-10 gsap-reveal">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-8 sm:gap-x-8 sm:gap-y-10 lg:gap-x-10 lg:gap-y-10">
             {techSkills.map((skill) => (
               <div
                 key={skill.name}
@@ -86,7 +86,7 @@ export default function Skills() {
             <span className="w-8 sm:w-12 h-px bg-white/10" />
           </div>
 
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-8 sm:gap-x-8 sm:gap-y-10 lg:gap-x-10 lg:gap-y-10 gsap-reveal">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-8 sm:gap-x-8 sm:gap-y-10 lg:gap-x-10 lg:gap-y-10">
             {toolSkills.map((skill) => (
               <div
                 key={skill.name}

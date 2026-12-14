@@ -1,1 +1,1 @@
-export { SITE_CONFIG, SOCIAL_LINKS, PERSONAL_INFO } from './site';
+export { SITE_CONFIG } from './site';

@@ -18,7 +18,7 @@ export default function Certificates() {
   const renderCert = (cert: Certificate, heightClass: string) => (
     <div
       key={cert.id}
-      className="gsap-reveal group relative flex items-center justify-center cursor-pointer"
+      className="group relative flex items-center justify-center cursor-pointer"
       onClick={() => setActiveCert(cert)}
       role="button"
       aria-label={`View ${cert.title}`}
@@ -55,11 +55,11 @@ export default function Certificates() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 xl:px-4">
         {/* Section Header */}
         <div className="mb-12 sm:mb-16">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2 gsap-reveal">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2">
             {t('certificates.label')}
           </span>
           <h2
-            className="font-en-heading text-[36px] sm:text-[48px] md:text-[56px] tracking-wide text-white leading-[1.05] uppercase gsap-reveal"
+            className="font-en-heading text-[36px] sm:text-[48px] md:text-[56px] tracking-wide text-white leading-[1.05] uppercase"
             style={{ fontFamily: 'var(--font-heading)' }}
           >
             {t('certificates.title')}

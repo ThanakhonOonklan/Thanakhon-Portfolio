@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { projects } from '@/data/projects';
 import { ProjectCaseStudy } from '@/components/projects/ProjectCaseStudy';
 import { useTranslation, useLocale } from '@/hooks';
@@ -22,11 +23,11 @@ export default function Projects() {
 
           {/* Section Header */}
           <div className="mb-12 sm:mb-16">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2 gsap-reveal">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2">
               {t('projects.label')}
             </span>
             <h2
-              className="font-en-heading text-[36px] sm:text-[48px] md:text-[56px] tracking-wide text-white leading-[1.05] uppercase gsap-reveal"
+              className="font-en-heading text-[36px] sm:text-[48px] md:text-[56px] tracking-wide text-white leading-[1.05] uppercase"
               style={{ fontFamily: 'var(--font-heading)' }}
             >
             {t('projects.title')}
@@ -46,13 +47,13 @@ export default function Projects() {
 
           {/* View More Projects Button */}
           <div className="flex justify-center mt-12 sm:mt-16">
-            <a
+            <Link
               href="/projects"
               className="flex items-center justify-center px-5 py-2.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 hover:text-white transition-all duration-200"
               style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)', fontSize: '14px', color: '#9CA3AF' }}
             >
               <span>{isEN ? 'View All Projects' : 'ดูโครงการเพิ่มเติม'}</span>
-            </a>
+            </Link>
           </div>
 
         </div>

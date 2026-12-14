@@ -188,12 +188,12 @@ export default function Contact() {
 
             {/* Contact Text & Social Icons */}
             <div className="flex flex-col justify-center items-center text-center md:col-span-6 md:items-start md:text-left w-full">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2 gsap-reveal">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2">
                 {t('contact.label')}
               </span>
 
               <h2
-                className="font-en-heading text-[36px] sm:text-[48px] md:text-[56px] tracking-wide text-white leading-[1.05] uppercase mb-4 gsap-reveal"
+                className="font-en-heading text-[36px] sm:text-[48px] md:text-[56px] tracking-wide text-white leading-[1.05] uppercase mb-4"
                 style={{ fontFamily: 'var(--font-heading)' }}
               >
                 {t('contact.title')}
@@ -220,7 +220,7 @@ export default function Contact() {
 
               {/* Social Icon Row */}
               {links.length > 0 && (
-                <div className="flex items-center gap-5 gsap-reveal mb-8 mx-auto md:mx-0">
+                <div className="flex items-center gap-5 mb-8 mx-auto md:mx-0">
                   {links.map((link) => {
                     const Icon = ICON_MAP[link.type];
                     const color = COLOR_MAP[link.type] ?? 'var(--accent)';
@@ -260,7 +260,7 @@ export default function Contact() {
               )}
 
               {/* Resume Button */}
-              <div className="flex items-center justify-center md:justify-start gsap-reveal">
+              <div className="flex items-center justify-center md:justify-start">
                 <a
                   href={isEN ? '/resume/CV-Thanakhon-Oonklan-EN.pdf' : '/resume/CV-Thanakhon-Oonklan-TH.pdf'}
                   download={isEN ? 'CV-Thanakhon-Oonklan-EN.pdf' : 'CV-Thanakhon-Oonklan-TH.pdf'}

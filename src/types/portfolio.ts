@@ -62,14 +62,6 @@ export interface Certificate {
 }
 
 // ============================================
-// Navigation
-// ============================================
-export interface NavItem {
-  name: string;
-  href: string;
-}
-
-// ============================================
 // OtherSkillItem — Design, Tools & Other Capabilities
 // ============================================
 export interface OtherSkillItem {

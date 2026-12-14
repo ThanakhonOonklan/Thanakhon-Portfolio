@@ -7,19 +7,22 @@ export const BLOCKED_WORDS = [
   // English
   'fuck', 'shit', 'bitch', 'asshole', 'cunt', 'nigger', 'faggot', 'whore',
   // Spam
-  'viagra', 'casino', 'porn', 'xxx', 'bitcoin', 'crypto', 'forex',
+  'viagra', 'casino', 'porn', 'bitcoin', 'crypto', 'forex',
 ];
 
 export function normalize(input: string): string {
   return input
     .toLowerCase()
     .normalize('NFKC')
-    .replace(/[​-‍﻿]/g, '')
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
     .replace(/[^\p{L}\p{M}\p{N}]/gu, '')
-    .replace(/(.)\1{2,}/gu, '$1$1');
+    .replace(/(.)\1+/gu, '$1'); // runs collapse so "shiiiit" and "fuuuck" still match
 }
+
+// Words go through the same normalisation as the input so doubled letters match.
+const NORMALIZED_WORDS = BLOCKED_WORDS.map(normalize);
 
 export function hasBlockedWord(input: string): boolean {
   const n = normalize(input);
-  return BLOCKED_WORDS.some((w) => n.includes(w));
+  return NORMALIZED_WORDS.some((w) => n.includes(w));
 }
