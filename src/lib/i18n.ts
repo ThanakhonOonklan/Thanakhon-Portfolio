@@ -2,6 +2,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from '@/messages/en.json';
 import th from '@/messages/th.json';
+import ja from '@/messages/ja.json';
 
 
 i18n
@@ -10,6 +11,7 @@ i18n
     resources: {
       en: { translation: en },
       th: { translation: th },
+      ja: { translation: ja },
     },
     lng: 'en', // Initialize with 'en' to match server-rendered HTML and prevent hydration mismatch
     fallbackLng: 'en',

@@ -261,3 +261,8 @@ a {
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
+/* Font stacks: Latin font first, Noto Sans JP only for glyphs it lacks (kana/kanji). */
+body {
+  --font-heading: var(--font-anton), var(--font-jp), sans-serif;
+  --font-body: var(--font-inter), var(--font-jp), sans-serif;
+}

@@ -1,0 +1,190 @@
+{
+  "common": {
+    "name_first": "Thanakhon",
+    "name_last": "Oonklan",
+    "name_full": "Thanakhon Oonklan",
+    "role": "JUNIOR FULL STACK DEVELOPER"
+  },
+  "nav": {
+    "projects": "プロジェクト",
+    "other_skills": "その他のスキル",
+    "experience": "経歴",
+    "skills": "技術スタック",
+    "certificates": "資格・認定",
+    "about": "自己紹介",
+    "visitor_notes": "訪問者ノート",
+    "contact": "お問い合わせ",
+    "hire_me": "お問い合わせ"
+  },
+  "hero": {
+    "caption": "JUNIOR FULL STACK DEVELOPER",
+    "intro": "モダンなアーキテクチャ、インタラクティブなデザイン、IoTソリューションを活かし、堅牢なフルスタックWebアプリケーションと快適なデジタル体験を創り出します。",
+    "tagline": "モダンなアーキテクチャ、インタラクティブなデザイン、IoTソリューションを活かし、堅牢なフルスタックWebアプリケーションと快適なデジタル体験を創り出します。",
+    "cta": "作品を見る",
+    "contact": "お問い合わせ",
+    "cta_work": "作品を見る",
+    "cta_contact": "お問い合わせ",
+    "scroll": "スクロール"
+  },
+  "about": {
+    "label": "自己紹介",
+    "headline": "BIOGRAPHY",
+    "role_title": "Full Stack Developer",
+    "university": "キングモンクット工科大学北バンコク校",
+    "avatar_name": "THANAKHON OONKLAN",
+    "stat_projects_label": "プロジェクト",
+    "stat_projects_val": "6",
+    "stat_certificates_label": "資格・認定",
+    "stat_certificates_val": "7",
+    "stat_education_label": "KMUTNB 情報技術 卒業",
+    "stat_education_val": "2026",
+    "bio_heading": "自己紹介",
+    "bio_intro": "こんにちは！**Thanakhon Oonklan**（ニックネーム **「JJ」**）です。**フルスタックデベロッパー**を目指して日々スキルを磨いています。フロントエンド開発、UI/UXデザイン、Webアプリケーション開発に確かな基礎と強い関心があり、Next.js、React、Node.js、TypeScriptなどを使って実際のプロジェクトを開発してきました。現在は、フロントエンドとバックエンドの両方を扱えるよう、**バックエンド開発**の知識を広げています。また、IoTとロボティクスにも強い関心があり、ソフトウェアとハードウェアをつなぎ、幅広い知識をエンジニアリングのプロジェクトに活かしています。**キングモンクット工科大学北バンコク校（プラチンブリキャンパス）**の**産業技術学士（産業技術・マネジメント）**を卒業しました。",
+    "bio_edu_label": "学歴",
+    "bio_edu_desc": "キングモンクット工科大学北バンコク校（プラチンブリキャンパス）産業技術学士（産業技術・マネジメント）。",
+    "bio_exp_label": "経験",
+    "bio_exp_desc": "Wireless Solution Asiaでのロボティクスエンジニアリング インターン、およびフリーランスのソフトウェアエンジニア。",
+    "bio_rec_label": "受賞歴",
+    "bio_rec_desc": "全国新世代コンテスト（ESP32ロボットコントローラー）第2位。",
+    "resume_prefix": "私の経験についてもっと知りたいですか？",
+    "resume_link": "履歴書をダウンロード",
+    "currently_label": "CURRENTLY",
+    "currently_building_title": "Building",
+    "currently_building_desc": "Web & digital projects",
+    "currently_exploring_title": "Exploring",
+    "currently_exploring_desc": "AI & modern workflows",
+    "currently_learning_title": "Learning",
+    "currently_learning_desc": "Full-stack development",
+    "trait_label": "TRAIT"
+  },
+  "projects": {
+    "label": "厳選した作品",
+    "title": "FEATURED PROJECTS",
+    "what_i_did": "担当した内容",
+    "tech_stack": "使用技術",
+    "key_features": "主な機能",
+    "results": "成果と影響"
+  },
+  "other_skills": {
+    "label": "デザインと対応分野",
+    "title": "Other Skills",
+    "tools_label": "使用ツール",
+    "view_image": "画像を見る"
+  },
+  "skills_section": {
+    "label": "テクノロジーとツール",
+    "title": "TECH STACK"
+  },
+  "experience": {
+    "label": "キャリアの歩み",
+    "title": "EXPERIENCE",
+    "description_label": "業務内容と責任",
+    "skills_label": "使用スキル",
+    "items": [
+      {
+        "year": "2026",
+        "company": "第31回全国技能競技大会",
+        "role": "Industrial Robot Control",
+        "description": [
+          "産業用ロボット（ABB、KUKA、Yaskawa）を使い、ティーチペンダントによる軌跡トレースとピック＆プレースを訓練",
+          "ジョイント、リニア、円弧の各動作をプログラミング",
+          "ツール、ベース、ワークオブジェクト、ユーザーフレームを設定し、ボタン・表示灯・グリッパーのシーケンス制御を構築。時間制限のある競技でプログラムテンプレートを活用して実行速度を向上"
+        ],
+        "skills": [
+          "ABB RAPID",
+          "KUKA KRL",
+          "Yaskawa INFORM"
+        ]
+      },
+      {
+        "year": "2025",
+        "company": "Wireless Solution Asia",
+        "role": "Internship — Robotics Engineering",
+        "description": [
+          "スマートフォンから操作でき、独自の移動・グリッパー命令を備えたESP32ロボットを開発",
+          "学生向けにロボット操作の指導とデモンストレーションを実施",
+          "IDカードリーダーアプリケーションの開発に協力"
+        ],
+        "skills": [
+          "Arduino"
+        ]
+      },
+      {
+        "year": "2025",
+        "company": "IoT機器貸出管理システム",
+        "role": "Freelance Full Stack Developer",
+        "description": [
+          "IoT機器の貸出・返却を管理するフルスタックWebアプリケーションを開発",
+          "機器管理とユーザー管理を含むフロントエンドとバックエンドの両方を構築",
+          "データベース設計とユーザーインターフェースを一貫して設計"
+        ],
+        "skills": [
+          "React",
+          "Tailwind CSS",
+          "TypeScript",
+          "PHP",
+          "MySQL",
+          "Supabase",
+          "Vercel"
+        ]
+      },
+      {
+        "year": "2025",
+        "company": "フリーランスIoTシステム開発者",
+        "role": "Footstep Piezoelectric Energy Harvesting",
+        "description": [
+          "エンドツーエンドのエネルギーハーベスティング回路を設計・組み立て",
+          "MT3608昇圧コンバータとTP4056充電回路をLTC3588と同期して動作するよう調整",
+          "Arduino UNO R3上で歩数カウントとエネルギー蓄積の監視を行うC++/Arduinoファームウェアを開発",
+          "内部システムと外部負荷に5V 2Aを供給するスタンドアロン動作を検証"
+        ],
+        "skills": [
+          "Arduino",
+          "C++"
+        ]
+      }
+    ]
+  },
+  "certificates": {
+    "label": "認定資格",
+    "title": "CERTIFICATES"
+  },
+  "visitor_notes": {
+    "label": "05 — 公開ログ",
+    "title": "Visitor Notes",
+    "desc": "公開メッセージ、質問、ご意見をお寄せください。このポートフォリオを訪れたすべての方に表示されます。",
+    "panel_label": "VISITOR NOTES",
+    "name_label": "お名前",
+    "name_ph": "お名前",
+    "text_label": "コメント",
+    "text_ph": "感想、ご意見、ご質問などをどうぞ...",
+    "submit": "コメントを投稿",
+    "sending": "投稿中...",
+    "success": "コメントが公開されました。",
+    "entries": "件",
+    "empty": "まだメッセージはありません。最初の1件を残してみませんか。",
+    "loading": "読み込み中...",
+    "load_error": "現在メッセージを読み込めません。",
+    "err_invalid": "お名前（40文字以内）とコメント（500文字以内）を入力してください。",
+    "err_link": "リンクは投稿できません。",
+    "err_blocked": "使用できない言葉が含まれています。",
+    "err_rate": "投稿が多すぎます。しばらくしてからもう一度お試しください。",
+    "err_dup": "このメッセージはすでに投稿されています。",
+    "err_server": "問題が発生しました。もう一度お試しください。"
+  },
+  "contact": {
+    "label": "お問い合わせ",
+    "title": "CONTACT",
+    "badge": "• CONTACT • CONTACT • CONTACT • CONTACT • CONTACT • CONTACT",
+    "desc": "新しいプロジェクトやクリエイティブなアイデア、ご提案など、いつでもお話しさせてください。お気軽にご連絡ください。一緒に素晴らしいものを作りましょう。",
+    "exit": "どこかをクリックすると閉じます",
+    "links": [
+      { "type": "email",    "label": "Email",     "value": "thanakhonyocj@gmail.com",                          "href": "https://mail.google.com/mail/?view=cm&to=thanakhonyocj@gmail.com" },
+      { "type": "phone",    "label": "Phone",     "value": "089-614-1138",                                     "href": "tel:+66896141138" },
+      { "type": "linkedin", "label": "LinkedIn",  "value": "linkedin.com/in/thanakhon-oonklan-431766292",     "href": "https://www.linkedin.com/in/thanakhon-oonklan-431766292/" },
+      { "type": "github",   "label": "GitHub",    "value": "github.com/ThanakhonOonklan",                    "href": "https://github.com/ThanakhonOonklan" },
+      { "type": "facebook", "label": "Facebook",  "value": "facebook.com/thanakhon.oonklan",                 "href": "https://www.facebook.com/thanakhon.oonklan" },
+      { "type": "line",     "label": "Line",      "value": "089-614-1138",                                    "href": "https://line.me/ti/p/~0896141138" }
+    ]
+  }
+}

@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocale } from '@/hooks';
 import type { Locale } from '@/types';
 
-// Inline SVG flags: Windows has no flag emoji. To add JP later, add one entry here
-// (+ extend the Locale type and add messages/ja.json).
+// Inline SVG flags: Windows has no flag emoji. To add a language: one entry in FLAGS and
+// OPTIONS here, the Locale type, messages/<code>.json and src/lib/i18n.ts.
 const FLAGS: Record<Locale, ReactNode> = {
   en: (
     <svg viewBox="0 0 60 40" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -23,11 +23,18 @@ const FLAGS: Record<Locale, ReactNode> = {
       <rect y="13.33" width="60" height="13.34" fill="#2D2A4A" />
     </svg>
   ),
+  ja: (
+    <svg viewBox="0 0 60 40" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="60" height="40" fill="#fff" />
+      <circle cx="30" cy="20" r="12" fill="#BC002D" />
+    </svg>
+  ),
 };
 
 const OPTIONS: { code: Locale; label: string }[] = [
   { code: 'en', label: 'English' },
   { code: 'th', label: 'ไทย' },
+  { code: 'ja', label: '日本語' },
 ];
 
 export default function LanguageSwitcher() {

@@ -75,7 +75,7 @@ export default function VisitorNotes() {
   };
 
   const fmt = (iso: string) =>
-    new Date(iso).toLocaleString(locale === 'th' ? 'th-TH' : 'en-US', {
+    new Date(iso).toLocaleString({ en: 'en-US', th: 'th-TH', ja: 'ja-JP' }[locale], {
       timeZone: 'Asia/Bangkok',
       year: 'numeric',
       month: 'short',

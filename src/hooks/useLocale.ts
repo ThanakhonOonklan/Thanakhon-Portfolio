@@ -6,7 +6,8 @@ export function useLocale() {
   return {
     locale,
     setLocale,
-    isEN: locale === 'en',
+    // shortcut: inline copy and project data only exist in EN/TH, so JA reuses the English versions
+    isEN: locale !== 'th',
     isTH: locale === 'th',
   };
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Inter, Sarabun } from "next/font/google";
+import { Anton, Inter, Noto_Sans_JP, Sarabun } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/providers";
 import { SITE_CONFIG } from "@/constants";
@@ -7,14 +7,14 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const anton = Anton({
-  variable: "--font-heading",
+  variable: "--font-anton",
   subsets: ["latin"],
   weight: "400",
   display: "swap",
 });
 
 const inter = Inter({
-  variable: "--font-body",
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
@@ -24,6 +24,14 @@ const sarabun = Sarabun({
   subsets: ["thai", "latin"],
   weight: ["300", "400", "500", "600", "700"],
   display: "swap",
+});
+
+// Japanese glyph fallback for Anton/Inter (they have no kana/kanji); loads only when needed.
+const notoJp = Noto_Sans_JP({
+  variable: "--font-jp",
+  weight: ["400", "500", "700"],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -65,7 +73,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${anton.variable} ${inter.variable} ${sarabun.variable} bg-black text-white antialiased`}
+        className={`${anton.variable} ${inter.variable} ${sarabun.variable} ${notoJp.variable} bg-black text-white antialiased`}
         suppressHydrationWarning
       >
         <AppProviders>

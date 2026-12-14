@@ -15,12 +15,12 @@ const LocaleContext = createContext<LocaleContextType | null>(null);
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const { i18n } = useTranslation();
   // Derived from i18n so there is a single source of truth (re-renders on languageChanged)
-  const locale: Locale = i18n.language === 'th' ? 'th' : 'en';
+  const locale: Locale = i18n.language === 'th' || i18n.language === 'ja' ? i18n.language : 'en';
 
   // Restore persisted locale choice after hydration
   useEffect(() => {
     const savedLocale = localStorage.getItem('portfolio-locale');
-    if (savedLocale === 'en' || savedLocale === 'th') {
+    if (savedLocale === 'en' || savedLocale === 'th' || savedLocale === 'ja') {
       i18n.changeLanguage(savedLocale);
     }
   }, [i18n]);
