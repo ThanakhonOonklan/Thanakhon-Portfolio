@@ -150,9 +150,7 @@
     "title": "CERTIFICATES"
   },
   "visitor_notes": {
-    "label": "05 — PUBLIC LOG",
     "title": "Visitor Notes",
-    "desc": "Leave a public note, question, or feedback. Visible to everyone visiting this portfolio.",
     "panel_label": "VISITOR NOTES",
     "name_label": "NAME",
     "name_ph": "Your name",

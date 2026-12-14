@@ -150,9 +150,7 @@
     "title": "CERTIFICATES"
   },
   "visitor_notes": {
-    "label": "05 — 公開ログ",
     "title": "Visitor Notes",
-    "desc": "公開メッセージ、質問、ご意見をお寄せください。このポートフォリオを訪れたすべての方に表示されます。",
     "panel_label": "VISITOR NOTES",
     "name_label": "お名前",
     "name_ph": "お名前",

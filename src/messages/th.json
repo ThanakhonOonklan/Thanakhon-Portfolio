@@ -150,9 +150,7 @@
     "title": "CERTIFICATES"
   },
   "visitor_notes": {
-    "label": "05 — บันทึกสาธารณะ",
     "title": "Visitor Notes",
-    "desc": "ฝากข้อความ คำถาม หรือความคิดเห็นไว้ได้เลย ทุกคนที่เข้ามาชมพอร์ตโฟลิโอนี้จะเห็นข้อความของคุณ",
     "panel_label": "VISITOR NOTES",
     "name_label": "ชื่อ",
     "name_ph": "ชื่อของคุณ",

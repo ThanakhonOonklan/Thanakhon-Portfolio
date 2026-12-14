@@ -98,19 +98,12 @@ export default function VisitorNotes() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 lg:gap-16 items-start">
           {/* Left: header + form */}
           <div>
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#60A5FA] font-mono mb-2">
-              {t('visitor_notes.label')}
-            </span>
             <h2
-              className="font-en-heading text-[36px] sm:text-[48px] md:text-[56px] tracking-wide text-white leading-[1.05] uppercase mb-4"
+              className="font-en-heading text-[36px] sm:text-[48px] md:text-[56px] tracking-wide text-white leading-[1.05] uppercase mb-8"
               style={{ fontFamily: 'var(--font-heading)' }}
             >
               {t('visitor_notes.title')}
             </h2>
-            <p className="text-[16px] text-[#9CA3AF] leading-relaxed mb-8 max-w-md" style={font}>
-              {t('visitor_notes.desc')}
-            </p>
-
             <form
               onSubmit={submit}
               className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 flex flex-col gap-4"
