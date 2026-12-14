@@ -103,6 +103,9 @@ export default function Hero() {
             className="hero-background-name-spotlight absolute inset-0 font-en-heading tracking-wide uppercase whitespace-nowrap text-transparent transition-opacity duration-300 pointer-events-none block select-none"
             style={{
               opacity: isHovered ? 1 : 0,
+              // match the base <h1> (global h1 rule sets these) so both layers line up exactly
+              fontFamily: 'var(--font-heading)',
+              letterSpacing: '0.02em',
               maskImage: SPOTLIGHT_MASK,
               WebkitMaskImage: SPOTLIGHT_MASK,
             }}
