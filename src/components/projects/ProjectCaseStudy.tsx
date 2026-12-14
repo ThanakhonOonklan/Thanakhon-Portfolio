@@ -251,6 +251,8 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.25, ease: 'easeInOut' }}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-auto block"
                     draggable={false}
                   />
@@ -284,6 +286,8 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
                       <img
                         src={src}
                         alt={`thumbnail ${idx + 1}`}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-top"
                         draggable={false}
                       />

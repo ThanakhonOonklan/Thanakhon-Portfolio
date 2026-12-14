@@ -152,7 +152,7 @@ export function Lightbox({
               aria-label={`Go to image ${i + 1}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- full-size viewer, avoid downscaling */}
-              <img src={src} alt={`Thumbnail ${i + 1}`} className="w-full h-full object-cover" draggable={false} />
+              <img loading="lazy" decoding="async" src={src} alt={`Thumbnail ${i + 1}`} className="w-full h-full object-cover" draggable={false} />
             </button>
           ))}
         </div>

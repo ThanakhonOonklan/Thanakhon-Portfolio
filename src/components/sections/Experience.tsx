@@ -42,12 +42,12 @@ const EXPERIENCE_IMAGE_SETS: Record<number, string[]> = {
     '/images/projects/Internship/10-coding-at-desk.jpg',
   ],
   2: [
-    '/images/projects/IotEquipmentSystem-Project/01-dashboard.png',
-    '/images/projects/IotEquipmentSystem-Project/02-borrow-equipment.png',
-    '/images/projects/IotEquipmentSystem-Project/03-equipment-list.png',
-    '/images/projects/IotEquipmentSystem-Project/04-history.png',
+    '/images/projects/IotEquipmentSystem-Project/01-dashboard.webp',
+    '/images/projects/IotEquipmentSystem-Project/02-borrow-equipment.webp',
+    '/images/projects/IotEquipmentSystem-Project/03-equipment-list.webp',
+    '/images/projects/IotEquipmentSystem-Project/04-history.webp',
     '/images/projects/IotEquipmentSystem-Project/05-return-equipment.jpg',
-    '/images/projects/IotEquipmentSystem-Project/06-users.png',
+    '/images/projects/IotEquipmentSystem-Project/06-users.webp',
   ],
   3: [
     '/images/projects/Footstep-Piezoelectric-Energy-Harvesting/01-piezo-sensors.jpg',
