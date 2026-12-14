@@ -186,5 +186,17 @@
       { "type": "facebook", "label": "Facebook",      "value": "facebook.com/thanakhon.oonklan",                 "href": "https://www.facebook.com/thanakhon.oonklan" },
       { "type": "line",     "label": "Line",          "value": "089-614-1138",                                    "href": "https://line.me/ti/p/~0896141138" }
     ]
+  },
+  "ui": {
+      "role_resp": "หน้าที่และความรับผิดชอบ",
+      "key_features": "ฟีเจอร์เด่น",
+      "results_impact": "ผลลัพธ์ที่ได้",
+      "tech_stack": "เทคโนโลยีที่ใช้",
+      "view_details": "ดูรายละเอียดโครงการ",
+      "launch_demo": "เปิดดูเว็บไซต์จริง",
+      "view_all": "ดูโครงการเพิ่มเติม",
+      "archive_label": "คลังผลงาน",
+      "archive_blurb": "รวมผลงานทางเทคนิคทั้งหมดของผม ได้แก่ ระบบ เครื่องมือ และโปรเจกต์ดิจิทัลต่างๆ",
+      "back_home": "กลับหน้าหลัก"
   }
 }

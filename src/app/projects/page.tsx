@@ -3,11 +3,13 @@
 import Link from 'next/link';
 import { Navbar } from '@/components/layout';
 import { TechIcon } from '@/components/projects/TechIcon';
-import { useLocale } from '@/hooks';
+import { useLocale, useTranslation } from '@/hooks';
 import { archiveProjects } from '@/data/archiveProjects';
+import { archiveDescriptionsJa } from '@/data/content.ja';
 
 export default function ProjectsPage() {
-  const { isEN } = useLocale();
+  const { isEN, locale } = useLocale();
+  const { t } = useTranslation();
 
   return (
     <main className="min-h-screen" style={{ backgroundColor: 'var(--bg-primary)' }}>
@@ -18,7 +20,7 @@ export default function ProjectsPage() {
         {/* Page Header */}
         <div className="mb-16">
           <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-3">
-            {isEN ? 'ARCHIVE' : 'คลังผลงาน'}
+            {t('ui.archive_label')}
           </span>
           <h1
             className="font-en-heading text-[48px] sm:text-[64px] md:text-[80px] font-normal tracking-wide text-white leading-tight mb-4 uppercase"
@@ -33,9 +35,7 @@ export default function ProjectsPage() {
             className="max-w-xl"
             style={{ fontSize: '16px', color: '#9CA3AF', fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
           >
-            {isEN
-              ? 'A complete collection of my technical work, systems, and digital projects.'
-              : 'รวมผลงานทางเทคนิคทั้งหมดของผม ได้แก่ ระบบ เครื่องมือ และโปรเจกต์ดิจิทัลต่างๆ'}
+            {t('ui.archive_blurb')}
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export default function ProjectsPage() {
                   className="text-[16px] leading-relaxed line-clamp-2"
                   style={{ color: '#9CA3AF', fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
                 >
-                  {isEN ? project.description : project.descriptionTh}
+                  {locale === 'ja' ? archiveDescriptionsJa[project.id] ?? project.description : isEN ? project.description : project.descriptionTh}
                 </p>
 
                 {/* Tech Icons */}
@@ -131,7 +131,7 @@ export default function ProjectsPage() {
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
             </svg>
-            {isEN ? 'Back to Home' : 'กลับหน้าหลัก'}
+            {t('ui.back_home')}
           </Link>
         </div>
 

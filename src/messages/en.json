@@ -186,5 +186,17 @@
       { "type": "facebook", "label": "Facebook",  "value": "facebook.com/thanakhon.oonklan",                 "href": "https://www.facebook.com/thanakhon.oonklan" },
       { "type": "line",     "label": "Line",      "value": "089-614-1138",                                    "href": "https://line.me/ti/p/~0896141138" }
     ]
+  },
+  "ui": {
+      "role_resp": "Role & Responsibilities",
+      "key_features": "Key Features",
+      "results_impact": "Results & Impact",
+      "tech_stack": "Tech Stack",
+      "view_details": "View Project Details",
+      "launch_demo": "Launch Live Demo",
+      "view_all": "View All Projects",
+      "archive_label": "ARCHIVE",
+      "archive_blurb": "A complete collection of my technical work, systems, and digital projects.",
+      "back_home": "Back to Home"
   }
 }

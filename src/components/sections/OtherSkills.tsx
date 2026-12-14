@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { otherSkills } from '@/data/otherSkills';
+import { otherSkillsJa } from '@/data/content.ja';
 import { useLocale, useTranslation } from '@/hooks';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -14,7 +15,7 @@ export default function OtherSkills() {
   registerGSAP();
   const sectionRef = useRef<HTMLElement>(null);
   const { t } = useTranslation();
-  const { isEN } = useLocale();
+  const { isEN, locale } = useLocale();
   const [lightboxData, setLightboxData] = useState<{ images: string[], index: number } | null>(null);
 
   useGSAP(() => {
@@ -71,7 +72,9 @@ export default function OtherSkills() {
         {/* Cards Grid */}
         <div className="flex flex-col gap-16 sm:gap-20">
           {otherSkills.map((item, index) => {
-            const description = isEN && item.descriptionEn ? item.descriptionEn : item.description;
+            const description =
+              (locale === 'ja' ? otherSkillsJa[item.id]?.description : undefined) ??
+              (isEN && item.descriptionEn ? item.descriptionEn : item.description);
 
             return (
               <div

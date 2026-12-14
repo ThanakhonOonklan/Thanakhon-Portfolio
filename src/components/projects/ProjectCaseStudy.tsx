@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect } from 'react';
 import type { Project } from '@/types';
-import { useLocale } from '@/hooks';
+import { useLocale, useTranslation } from '@/hooks';
+import { projectsJa } from '@/data/content.ja';
 import { TechIcon } from './TechIcon';
 import { gsap } from 'gsap';
 import { registerGSAP } from '@/lib/gsap';
@@ -23,13 +24,15 @@ function GithubIcon({ className }: { className?: string }) {
 
 export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
   const isEven = index % 2 === 1;
-  const { isEN } = useLocale();
+  const { isEN, locale } = useLocale();
+  const { t } = useTranslation();
+  const ja = locale === 'ja' ? projectsJa[project.id] : undefined;
   const rowRef = useRef<HTMLElement>(null);
 
-  const subtitle = isEN && project.subtitleEn ? project.subtitleEn : project.subtitle;
-  const whatIDid = isEN && project.whatIDidEn ? project.whatIDidEn : project.whatIDid;
-  const features = isEN && project.featuresEn ? project.featuresEn : project.features;
-  const results = isEN && project.resultsEn ? project.resultsEn : project.results;
+  const subtitle = ja?.subtitle ?? (isEN && project.subtitleEn ? project.subtitleEn : project.subtitle);
+  const whatIDid = ja?.whatIDid ?? (isEN && project.whatIDidEn ? project.whatIDidEn : project.whatIDid);
+  const features = ja?.features ?? (isEN && project.featuresEn ? project.featuresEn : project.features);
+  const results = ja?.results ?? (isEN && project.resultsEn ? project.resultsEn : project.results);
 
   const allImages = project.images && project.images.length > 0
     ? project.images
@@ -116,7 +119,7 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
                   className="font-en-body text-[18px] font-bold text-white uppercase tracking-wider"
                   style={{ fontFamily: 'var(--font-body)', marginBottom: '16px' }}
                 >
-                  {isEN ? 'Role & Responsibilities' : 'หน้าที่และความรับผิดชอบ'}
+                  {t('ui.role_resp')}
                 </h4>
                 <ul className="flex flex-col gap-1.5">
                   {whatIDid.map((item, idx) => (
@@ -140,7 +143,7 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
                   className="font-en-body text-[18px] font-bold text-white uppercase tracking-wider"
                   style={{ fontFamily: 'var(--font-body)', marginBottom: '16px' }}
                 >
-                  {isEN ? 'Key Features' : 'ฟีเจอร์เด่น'}
+                  {t('ui.key_features')}
                 </h4>
                 <ul className="flex flex-col gap-1.5">
                   {features.map((item, idx) => (
@@ -164,7 +167,7 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
                   className="font-en-body text-[18px] font-bold text-white uppercase tracking-wider"
                   style={{ fontFamily: 'var(--font-body)', marginBottom: '16px' }}
                 >
-                  {isEN ? 'Results & Impact' : 'ผลลัพธ์ที่ได้'}
+                  {t('ui.results_impact')}
                 </h4>
                 <ul className="flex flex-col gap-1.5">
                   {results.map((item, idx) => (
@@ -187,7 +190,7 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
                 className="font-en-body text-[18px] font-bold text-white uppercase tracking-wider"
                 style={{ fontFamily: 'var(--font-body)', marginBottom: '16px' }}
               >
-                {isEN ? 'Tech Stack' : 'เทคโนโลยีที่ใช้'}
+                {t('ui.tech_stack')}
               </h4>
               <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
                 {project.techStack.map((tech) => (
@@ -209,7 +212,7 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
                 style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)', fontSize: '14px', color: '#c9d1d9' }}
               >
                 <GithubIcon className="w-4 h-4 shrink-0" />
-                <span>{isEN ? 'View Project Details' : 'ดูรายละเอียดโครงการ'}</span>
+                <span>{t('ui.view_details')}</span>
                 <svg className="w-3 h-3 opacity-70 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
                 </svg>
@@ -227,7 +230,7 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
                 <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
                 </svg>
-                <span>{isEN ? 'Launch Live Demo' : 'เปิดดูเว็บไซต์จริง'}</span>
+                <span>{t('ui.launch_demo')}</span>
                 <svg className="w-3 h-3 opacity-70 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
                 </svg>

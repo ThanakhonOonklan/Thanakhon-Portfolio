@@ -52,7 +52,7 @@ export default function Projects() {
               className="flex items-center justify-center px-5 py-2.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 hover:text-white transition-all duration-200"
               style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)', fontSize: '14px', color: '#9CA3AF' }}
             >
-              <span>{isEN ? 'View All Projects' : 'ดูโครงการเพิ่มเติม'}</span>
+              <span>{t('ui.view_all')}</span>
             </Link>
           </div>
 
