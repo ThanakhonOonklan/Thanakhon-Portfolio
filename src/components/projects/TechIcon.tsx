@@ -96,7 +96,7 @@ export function TechIcon({ tech }: TechIconProps) {
 
   return (
     <div
-      className="group/tech relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 transition-transform duration-200 hover:scale-120 cursor-pointer select-none"
+      className="group/tech relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 transition-transform duration-200 cursor-pointer select-none"
       title={tech}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}

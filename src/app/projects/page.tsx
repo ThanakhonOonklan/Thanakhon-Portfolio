@@ -47,7 +47,7 @@ export default function ProjectsPage() {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group grid grid-cols-[3.25rem_1fr_auto] sm:grid-cols-[4rem_1fr_auto] gap-4 sm:gap-6 border-t border-white/[0.07] py-5 sm:py-6 hover:bg-white/[0.02] transition-colors duration-200 cursor-pointer"
+              className="group grid grid-cols-[3.25rem_1fr_auto] sm:grid-cols-[4rem_1fr_auto] gap-4 sm:gap-6 border-t border-white/[0.07] py-5 sm:py-6 transition-colors duration-200 cursor-pointer"
               style={{ paddingLeft: '8px', paddingRight: '8px' }}
             >
               {/* Index Number */}
@@ -100,7 +100,7 @@ export default function ProjectsPage() {
               {/* GitHub Arrow */}
               <div className="flex items-center justify-center self-center">
                 <svg
-                  className="w-4 h-4 text-[#4B5563] group-hover:text-white transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
+                  className="w-4 h-4 text-[#4B5563] group-hover:text-white transition-all duration-200 shrink-0"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth={1.8}

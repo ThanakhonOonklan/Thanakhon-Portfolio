@@ -9,7 +9,6 @@ import { registerGSAP } from '@/lib/gsap';
 import { Lightbox } from '@/components/ui';
 import { TechIcon } from '@/components/projects/TechIcon';
 import Image from 'next/image';
-import GlareHover from '@/components/reactbits/GlareHover';
 
 interface ExperienceItem {
   year: string;
@@ -62,14 +61,12 @@ function AutoImageSlider({
   alt,
   year,
   onImageClick,
-  isEN,
   intervalMs = 3500,
 }: {
   images: string[];
   alt: string;
   year: string;
   onImageClick: (img: string) => void;
-  isEN: boolean;
   intervalMs?: number;
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -104,16 +101,7 @@ function AutoImageSlider({
       className="relative w-full aspect-[16/10] group cursor-pointer overflow-hidden"
       onClick={() => onImageClick(currentImg)}
     >
-      <GlareHover
-        width="100%"
-        height="100%"
-        borderRadius="12px"
-        glareColor="#ffffff"
-        glareOpacity={0.4}
-        glareAngle={-30}
-        glareSize={35}
-        rimGlint={false}
-      >
+      <div className="relative h-full w-full overflow-hidden rounded-xl">
         {images.map((img, i) => (
           <Image
             key={img}
@@ -121,7 +109,7 @@ function AutoImageSlider({
             alt={`${alt} image ${i + 1}`}
             fill
             sizes="(min-width: 1024px) 600px, 100vw"
-            className={`object-cover object-center transition-all duration-700 ease-in-out group-hover:scale-105 rounded-xl ${
+            className={`object-cover object-center transition-all duration-700 ease-in-out rounded-xl ${
               i === currentIndex ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-102 z-0 pointer-events-none'
             }`}
           />
@@ -134,19 +122,7 @@ function AutoImageSlider({
           </div>
         )}
 
-        {/* Hover View Full Image Overlay */}
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 rounded-xl z-30">
-          <span className="text-white bg-black/70 px-3.5 py-1.5 rounded-full text-xs tracking-wider uppercase backdrop-blur-md font-en-body flex items-center gap-2 border border-white/20 shadow-lg">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              <line x1="11" y1="8" x2="11" y2="14"></line>
-              <line x1="8" y1="11" x2="14" y2="11"></line>
-            </svg>
-            {isEN ? 'View Image' : 'ดูรูปภาพ'}
-          </span>
-        </div>
-      </GlareHover>
+      </div>
     </div>
   );
 }
@@ -331,7 +307,6 @@ export default function Experience() {
                           alt={`${exp.role} - ${exp.company}`}
                           year={exp.year}
                           onImageClick={(img) => setLightboxData({ images, index: images.indexOf(img) })}
-                          isEN={isEN}
                           intervalMs={interval}
                         />
                       </div>

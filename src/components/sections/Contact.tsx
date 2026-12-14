@@ -161,7 +161,6 @@ export default function Contact() {
                 </div>
 
                 <div className="w-[180px] h-[180px] sm:w-[210px] sm:h-[210px] md:w-[250px] md:h-[250px] rounded-full overflow-hidden border-2 border-white/20 bg-neutral-900 shadow-2xl relative z-10 group backdrop-blur-md">
-                  <div className="absolute inset-0 bg-[var(--accent)]/15 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none z-10" />
 
                   {!imgError ? (
@@ -171,7 +170,7 @@ export default function Contact() {
                       fill
                       sizes="(min-width: 768px) 250px, (min-width: 640px) 210px, 180px"
                       onError={() => setImgError(true)}
-                      className="object-cover object-top scale-105 group-hover:scale-110 transition-transform duration-700 ease-out"
+                      className="object-cover object-top"
                     />
                   ) : (
                     <div className="w-full h-full bg-gradient-to-br from-neutral-950 to-neutral-900 flex flex-col items-center justify-center p-4">
@@ -233,7 +232,7 @@ export default function Contact() {
                           key={link.type}
                           aria-label="Line QR Code"
                           onClick={() => setShowLineQR(true)}
-                          className="text-white/40 transition-all duration-300 hover:scale-125 bg-transparent border-none p-0 cursor-pointer"
+                          className="text-white/40 transition-all duration-300 bg-transparent border-none p-0 cursor-pointer"
                           onMouseEnter={e => (e.currentTarget.style.color = color)}
                           onMouseLeave={e => (e.currentTarget.style.color = '')}
                         >
@@ -249,7 +248,7 @@ export default function Contact() {
                         aria-label={link.label}
                         target={link.type !== 'phone' ? '_blank' : undefined}
                         rel={link.type !== 'phone' ? 'noopener noreferrer' : undefined}
-                        className="text-white/40 transition-all duration-300 hover:scale-125"
+                        className="text-white/40 transition-all duration-300"
                         onMouseEnter={e => (e.currentTarget.style.color = color)}
                         onMouseLeave={e => (e.currentTarget.style.color = '')}
                       >

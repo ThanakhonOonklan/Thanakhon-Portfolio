@@ -9,7 +9,6 @@ import { useGSAP } from '@gsap/react';
 import { registerGSAP } from '@/lib/gsap';
 import { Lightbox } from '@/components/ui';
 import { TechIcon } from '@/components/projects/TechIcon';
-import GlareHover from '@/components/reactbits/GlareHover';
 
 export default function OtherSkills() {
   registerGSAP();
@@ -150,28 +149,7 @@ export default function OtherSkills() {
                           className="relative flex items-center justify-center cursor-pointer group w-full"
                           onClick={() => setLightboxData({ images: item.images || [], index: i })}
                         >
-                          <div className="absolute inset-0 z-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                            <span className="text-white bg-black/60 px-2.5 py-1 rounded-full text-[10px] tracking-wider uppercase backdrop-blur-md font-en-body flex items-center gap-1.5 border border-white/20">
-                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                <line x1="11" y1="8" x2="11" y2="14"></line>
-                                <line x1="8" y1="11" x2="14" y2="11"></line>
-                              </svg>
-                              {t('other_skills.view_image')}
-                            </span>
-                          </div>
-                          <GlareHover
-                            width="auto"
-                            height="auto"
-                            borderRadius="8px"
-                            glareColor="#ffffff"
-                            glareOpacity={0.45}
-                            glareAngle={-30}
-                            glareSize={35}
-                            rimGlint={false}
-                            className="max-w-full hover:scale-[1.02] transition-transform duration-500"
-                          >
+                          <div className="max-w-full overflow-hidden rounded-lg">
                             {/* eslint-disable-next-line @next/next/no-img-element -- size unknown at build time, intrinsic aspect ratio needed */}
                             <img
                               src={img}
@@ -183,7 +161,7 @@ export default function OtherSkills() {
                               }}
                               loading="lazy"
                             />
-                          </GlareHover>
+                          </div>
                         </div>
                       ))}
                     </div>

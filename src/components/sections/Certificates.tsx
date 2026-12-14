@@ -5,7 +5,6 @@ import { certificates } from '@/data/certificates';
 import { useTranslation } from '@/hooks';
 import { Lightbox } from '@/components/ui';
 import type { Certificate } from '@/types';
-import GlareHover from '@/components/reactbits/GlareHover';
 import Image from 'next/image';
 
 export default function Certificates() {
@@ -28,20 +27,8 @@ export default function Certificates() {
         if (e.key === 'Enter') setActiveCert(cert);
       }}
     >
-      {/* Image only (no frame/background) — glare sweeps across the certificate on hover */}
-      <GlareHover
-        width="auto"
-        height="auto"
-        background="transparent"
-        borderColor="transparent"
-        borderRadius="6px"
-        glareColor="#ffffff"
-        glareOpacity={0.45}
-        glareAngle={-30}
-        glareSize={35}
-        rimGlint={false}
-        className="max-w-full transition-transform duration-300 group-hover:scale-[1.03]"
-      >
+      {/* Image only (no frame/background) */}
+      <div className="relative max-w-full">
         <Image
           src={cert.imageUrl!}
           alt={cert.title}
@@ -51,25 +38,7 @@ export default function Certificates() {
           className={`block w-auto max-w-full rounded-md shadow-xl ${heightClass}`}
         />
     
-        {/* Hover Overlay with Zoom Icon */}
-        <div className="absolute inset-0 z-[3] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-          <div className="w-11 h-11 rounded-full bg-black/65 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shadow-2xl">
-            <svg
-              className="w-5 h-5 text-white"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607ZM10.5 7.5v6m3-3h-6"
-              />
-            </svg>
-          </div>
-        </div>
-      </GlareHover>
+      </div>
     </div>
   );
 
