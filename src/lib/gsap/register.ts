@@ -22,5 +22,10 @@ export function registerGSAP() {
     duration: 1,
   });
 
+  // shortcut: reduced motion fast-forwards every tween instead of rewriting each reveal
+  if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.globalTimeline.timeScale(100);
+  }
+
   isRegistered = true;
 }

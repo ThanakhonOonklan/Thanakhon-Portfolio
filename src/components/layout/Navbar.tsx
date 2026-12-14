@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLocale, useTranslation } from '@/hooks';
 import { projects } from '@/data/projects';
+import { getLenis } from '@/providers/SmoothScrollProvider';
 import en from '@/messages/en.json';
 import {
   NavigationMenu,
@@ -77,11 +78,14 @@ export default function Navbar() {
       return;
     }
 
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const element = document.querySelector<HTMLElement>(href);
+    const lenis = getLenis();
+    if (lenis) {
+      lenis.scrollTo(element ?? 0);
+    } else if (element) {
+      element.scrollIntoView({ block: 'start' });
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0 });
     }
   };
 
@@ -141,12 +145,12 @@ export default function Navbar() {
                   <a
                     href={item.href}
                     onClick={(e) => handleClick(e, item.href)}
-                    className="inline-flex items-center gap-1 px-2 py-1 text-[13px] lg:text-[14px] font-medium tracking-[0.1em] text-white/40 hover:!text-[#F28CA6] group-hover/dropdown:!text-[#F28CA6] transition-colors duration-200 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1 text-[13px] lg:text-[14px] font-medium tracking-[0.1em] text-white/40 hover:!text-[#F28CA6] group-hover/dropdown:!text-[#F28CA6] group-focus-within/dropdown:!text-[#F28CA6] focus-visible:outline-none transition-colors duration-200 cursor-pointer"
                     style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
                   >
                     <span>{t(`nav.${key}`)}</span>
                     <svg
-                      className="w-3 h-3 text-white/30 group-hover/dropdown:text-[#F28CA6] transition-transform duration-200 group-hover/dropdown:rotate-180"
+                      className="w-3 h-3 text-white/30 group-hover/dropdown:text-[#F28CA6] group-focus-within/dropdown:text-[#F28CA6] transition-transform duration-200 group-hover/dropdown:rotate-180 group-focus-within/dropdown:rotate-180"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth={2}
@@ -157,7 +161,7 @@ export default function Navbar() {
                   </a>
 
                   {/* Dropdown Floating Card */}
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5 opacity-0 pointer-events-none translate-y-1 group-hover/dropdown:opacity-100 group-hover/dropdown:pointer-events-auto group-hover/dropdown:translate-y-0 transition-all duration-200 z-50">
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5 opacity-0 pointer-events-none translate-y-1 group-hover/dropdown:opacity-100 group-hover/dropdown:pointer-events-auto group-hover/dropdown:translate-y-0 group-focus-within/dropdown:opacity-100 group-focus-within/dropdown:pointer-events-auto group-focus-within/dropdown:translate-y-0 transition-all duration-200 z-50">
                     <div className="rounded-xl bg-[#12141C]/95 backdrop-blur-2xl border border-white/10 p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.85)] min-w-[250px] flex flex-col gap-0.5">
                       {item.subItems!.map((sub) => (
                         <a

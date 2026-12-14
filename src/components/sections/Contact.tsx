@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation, useLocale } from '@/hooks';
 import BlurText from '@/components/reactbits/BlurText';
 import Image from 'next/image';
@@ -77,9 +77,26 @@ const COLOR_MAP: Record<string, string> = {
 
 // Line QR Modal
 function LineQRModal({ onClose }: { onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    ref.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      opener?.focus?.();
+    };
+  }, [onClose]);
+
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center cursor-pointer"
+      ref={ref}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Line QR Code"
+      tabIndex={-1}
+      className="fixed inset-0 z-[9999] flex items-center justify-center cursor-pointer outline-none"
       onClick={onClose}
     >
       {/* Backdrop */}
@@ -101,6 +118,7 @@ function LineQRModal({ onClose }: { onClose: () => void }) {
 export default function Contact() {
   const [imgError, setImgError] = useState(false);
   const [showLineQR, setShowLineQR] = useState(false);
+  const closeQR = useCallback(() => setShowLineQR(false), []);
   const { t } = useTranslation();
   const { isEN } = useLocale();
 
@@ -109,7 +127,7 @@ export default function Contact() {
   return (
     <>
       {/* Line QR Modal */}
-      {showLineQR && <LineQRModal onClose={() => setShowLineQR(false)} />}
+      {showLineQR && <LineQRModal onClose={closeQR} />}
 
       <section
         id="contact"
