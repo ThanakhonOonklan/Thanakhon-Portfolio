@@ -17,14 +17,20 @@
     "hire_me": "ติดต่อฉัน"
   },
   "hero": {
-    "caption": "JUNIOR FULL STACK DEVELOPER",
-    "intro": "สร้างสรรค์เว็บแอปพลิเคชันและประสบการณ์ดิจิทัลครบวงจร ด้วยการพัฒนา Full Stack ที่ทันสมัย มีประสิทธิภาพ และตอบโจทย์การใช้งานจริง",
-    "tagline": "สร้างสรรค์เว็บแอปพลิเคชันและประสบการณ์ดิจิทัลครบวงจร ด้วยการพัฒนา Full Stack ที่ทันสมัย มีประสิทธิภาพ และตอบโจทย์การใช้งานจริง",
-    "cta": "ดูผลงานของฉัน",
-    "contact": "ติดต่อฉัน",
-    "cta_work": "ดูผลงานของฉัน",
-    "cta_contact": "ติดต่อฉัน",
-    "scroll": "เลื่อนลง"
+    "intro_title": "SELF INTRODUCTION",
+    "intro_body": "เหมือนพิซซ่าที่ทุกคนรอคอย หวังว่าคุณจะรอคอยที่จะได้เจอผมเหมือนกันนะ สวัสดีครับ ผมธนกร!",
+    "place_date": "[เมือง], [วันที่]",
+    "note": "A Personal Note",
+    "role": "FRONTEND DEVELOPER",
+    "news_title": "Current News !!",
+    "news_body": "อัปเดตเล็ก ๆ จากชีวิตประจำวัน แล้วจะมีเรื่องมาเล่าเพิ่มเร็ว ๆ นี้",
+    "quote_title": "The Question Is:",
+    "quote_body": "มันไม่ใช่เรื่องเป็นไปไม่ได้ มันแค่ยาก",
+    "quote_credit": "— [ผู้กล่าว]",
+    "scroll": "SCROLL",
+    "portrait_alt": "ภาพธนกร อุ่นกลั่น ยิ้มในชุดสูทสีดำและชูสองนิ้ว",
+    "theme_light": "เปลี่ยนเป็นธีมสว่าง",
+    "theme_dark": "เปลี่ยนเป็นธีมมืด"
   },
   "about": {
     "label": "เกี่ยวกับฉัน",
@@ -177,24 +183,54 @@
     "desc": "สนใจอยากร่วมงานหรืออยากพูดคุยก็ยินดีเสมอครับ ไม่ว่าจะเป็นโปรเจกต์ ความร่วมมือ หรือแค่อยากแลกเปลี่ยนความคิดเห็น ติดต่อมาได้เลยครับ — ยินดีคุยเสมอ",
     "exit": "คลิกที่ใดก็ได้เพื่อปิดหน้าต่างนี้",
     "links": [
-      { "type": "email",    "label": "Email",         "value": "thanakhonyocj@gmail.com",                          "href": "https://mail.google.com/mail/?view=cm&to=thanakhonyocj@gmail.com" },
-      { "type": "phone",    "label": "เบอร์โทรศัพท์",  "value": "089-614-1138",                                     "href": "tel:+66896141138" },
-      { "type": "linkedin", "label": "LinkedIn",      "value": "linkedin.com/in/thanakhon-oonklan-431766292",     "href": "https://www.linkedin.com/in/thanakhon-oonklan-431766292/" },
-      { "type": "github",   "label": "GitHub",        "value": "github.com/ThanakhonOonklan",                    "href": "https://github.com/ThanakhonOonklan" },
-      { "type": "facebook", "label": "Facebook",      "value": "facebook.com/thanakhon.oonklan",                 "href": "https://www.facebook.com/thanakhon.oonklan" },
-      { "type": "line",     "label": "Line",          "value": "089-614-1138",                                    "href": "https://line.me/ti/p/~0896141138" }
+      {
+        "type": "email",
+        "label": "Email",
+        "value": "thanakhonyocj@gmail.com",
+        "href": "https://mail.google.com/mail/?view=cm&to=thanakhonyocj@gmail.com"
+      },
+      {
+        "type": "phone",
+        "label": "เบอร์โทรศัพท์",
+        "value": "089-614-1138",
+        "href": "tel:+66896141138"
+      },
+      {
+        "type": "linkedin",
+        "label": "LinkedIn",
+        "value": "linkedin.com/in/thanakhon-oonklan-431766292",
+        "href": "https://www.linkedin.com/in/thanakhon-oonklan-431766292/"
+      },
+      {
+        "type": "github",
+        "label": "GitHub",
+        "value": "github.com/ThanakhonOonklan",
+        "href": "https://github.com/ThanakhonOonklan"
+      },
+      {
+        "type": "facebook",
+        "label": "Facebook",
+        "value": "facebook.com/thanakhon.oonklan",
+        "href": "https://www.facebook.com/thanakhon.oonklan"
+      },
+      {
+        "type": "line",
+        "label": "Line",
+        "value": "089-614-1138",
+        "href": "https://line.me/ti/p/~0896141138"
+      }
     ]
   },
   "ui": {
-      "role_resp": "หน้าที่และความรับผิดชอบ",
-      "key_features": "ฟีเจอร์เด่น",
-      "results_impact": "ผลลัพธ์ที่ได้",
-      "tech_stack": "เทคโนโลยีที่ใช้",
-      "view_details": "ดูรายละเอียดโครงการ",
-      "launch_demo": "เปิดดูเว็บไซต์จริง",
-      "view_all": "ดูโครงการเพิ่มเติม",
-      "archive_label": "คลังผลงาน",
-      "archive_blurb": "รวมผลงานทางเทคนิคทั้งหมดของผม ได้แก่ ระบบ เครื่องมือ และโปรเจกต์ดิจิทัลต่างๆ",
-      "back_home": "กลับหน้าหลัก"
+    "role_resp": "หน้าที่และความรับผิดชอบ",
+    "key_features": "ฟีเจอร์เด่น",
+    "results_impact": "ผลลัพธ์ที่ได้",
+    "tech_stack": "เทคโนโลยีที่ใช้",
+    "view_details": "ดูรายละเอียดโครงการ",
+    "launch_demo": "เปิดดูเว็บไซต์จริง",
+    "view_all": "ดูโครงการเพิ่มเติม",
+    "archive_label": "คลังผลงาน",
+    "archive_blurb": "รวมผลงานทางเทคนิคทั้งหมดของผม ได้แก่ ระบบ เครื่องมือ และโปรเจกต์ดิจิทัลต่างๆ",
+    "back_home": "กลับหน้าหลัก"
   }
 }

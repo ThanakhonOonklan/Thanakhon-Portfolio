@@ -55,7 +55,7 @@ export default function Certificates() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 xl:px-4">
         {/* Section Header */}
         <div className="mb-12 sm:mb-16">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[var(--ink-muted)] font-mono mb-2">
             {t('certificates.label')}
           </span>
           <h2

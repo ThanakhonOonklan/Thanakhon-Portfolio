@@ -164,6 +164,7 @@ a {
 @import "../styles/typography.css";
 @import "../styles/animations.css";
 @import "../styles/utilities.css";
+@import "../styles/hero.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -265,4 +266,39 @@ a {
 body {
   --font-heading: var(--font-anton), var(--font-jp), sans-serif;
   --font-body: var(--font-inter), var(--font-jp), sans-serif;
+}
+
+/* Light / Dark site palette. Tailwind's white/black utilities read --color-white/--color-black,
+   so swapping them turns every text-white / border-white/10 / bg-black/60 into theme ink. */
+:root, .dark {
+  --bg-primary: #111111;
+  --bg-secondary: #161616;
+  --bg-elevated: #1C1C1C;
+  --bg-surface: #222222;
+  --text-primary: #EEEEEE;
+  --ink: #EEEEEE;
+  --ink-muted: #9CA3AF;
+  --ink-faint: #374151;
+  --color-white: #EEEEEE;
+  --color-black: #111111;
+}
+.light {
+  --bg-primary: #EEEEEE;
+  --bg-secondary: #E7E7E7;
+  --bg-elevated: #F7F7F7;
+  --bg-surface: #E2E2E2;
+  --text-primary: #111111;
+  --text-secondary: #4A4A4A;
+  --text-muted: #6E6E6E;
+  --accent: #B3365B;
+  --accent-hover: #8F2547;
+  --border: rgba(17, 17, 17, 0.12);
+  --border-hover: rgba(17, 17, 17, 0.22);
+  --glass-bg: rgba(17, 17, 17, 0.03);
+  --glass-border: rgba(17, 17, 17, 0.1);
+  --ink: #111111;
+  --ink-muted: #5F6368;
+  --ink-faint: #C9C9C9;
+  --color-white: #111111;
+  --color-black: #EEEEEE;
 }

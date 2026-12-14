@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslation, useLocale } from '@/hooks';
 import dynamic from 'next/dynamic';
+import { useTheme } from 'next-themes';
 import { PortraitFallback } from '@/components/ui';
 import Image from 'next/image';
 import { certificates } from '@/data/certificates';
@@ -31,6 +32,7 @@ export default function About() {
   const [githubYear, setGithubYear] = useState<number | 'last'>('last');
   const { t } = useTranslation();
   const { isEN } = useLocale();
+  const { resolvedTheme } = useTheme();
   
   const currentYear = new Date().getFullYear();
   const years = [currentYear, currentYear - 1];
@@ -50,7 +52,7 @@ export default function About() {
         {/* Top Tag & Main Headline */}
         <div className="mb-6 sm:mb-8">
           <span
-            className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] mb-2"
+            className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[var(--ink-muted)] mb-2"
             style={{ fontFamily: isEN ? 'var(--font-mono, monospace)' : 'var(--font-thai)' }}
           >
             {t('about.label')}
@@ -90,7 +92,7 @@ export default function About() {
                 {t('about.role_title')}
               </span>
               <span
-                className="text-[#9CA3AF] text-[14px] max-w-[240px] leading-snug"
+                className="text-[var(--ink-muted)] text-[14px] max-w-[240px] leading-snug"
                 style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
               >
                 {t('about.university')}
@@ -100,7 +102,7 @@ export default function About() {
             <a 
               href={isEN ? '/resume/CV-Thanakhon-Oonklan-EN.pdf' : '/resume/CV-Thanakhon-Oonklan-TH.pdf'}
               download={isEN ? 'CV-Thanakhon-Oonklan-EN.pdf' : 'CV-Thanakhon-Oonklan-TH.pdf'}
-              className="w-full max-w-[220px] bg-[#21262d] border border-[#363b42] text-[#c9d1d9] hover:bg-[#30363d] hover:text-white transition-colors h-8 text-xs font-medium rounded-md inline-flex items-center justify-center select-none"
+              className="w-full max-w-[220px] bg-[var(--bg-surface)] border border-white/15 text-white/80 hover:bg-white/10 hover:text-white transition-colors h-8 text-xs font-medium rounded-md inline-flex items-center justify-center select-none"
               style={{ fontFamily: 'var(--font-body)' }}
             >
               Download my resume
@@ -131,7 +133,7 @@ export default function About() {
             <div className="flex items-center justify-center md:justify-start gap-6 sm:gap-10 pb-1 text-center md:text-left">
               <div>
                 <span
-                  className="block text-[10px] sm:text-[11px] uppercase tracking-wider text-[#9CA3AF] font-semibold mb-0.5"
+                  className="block text-[10px] sm:text-[11px] uppercase tracking-wider text-[var(--ink-muted)] font-semibold mb-0.5"
                   style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
                 >
                   {t('about.stat_projects_label')}
@@ -146,7 +148,7 @@ export default function About() {
 
               <div>
                 <span
-                  className="block text-[10px] sm:text-[11px] uppercase tracking-wider text-[#9CA3AF] font-semibold mb-0.5"
+                  className="block text-[10px] sm:text-[11px] uppercase tracking-wider text-[var(--ink-muted)] font-semibold mb-0.5"
                   style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
                 >
                   {t('about.stat_certificates_label')}
@@ -161,7 +163,7 @@ export default function About() {
 
               <div>
                 <span
-                  className="block text-[10px] sm:text-[11px] uppercase tracking-wider text-[#9CA3AF] font-semibold mb-0.5"
+                  className="block text-[10px] sm:text-[11px] uppercase tracking-wider text-[var(--ink-muted)] font-semibold mb-0.5"
                   style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
                 >
                   {t('about.stat_education_label')}
@@ -181,7 +183,7 @@ export default function About() {
                 className="leading-relaxed whitespace-pre-line text-center md:text-left"
                 style={{
                   fontSize: '16px',
-                  color: '#9CA3AF',
+                  color: 'var(--ink-muted)',
                   fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)',
                   fontWeight: 400,
                 }}
@@ -191,7 +193,7 @@ export default function About() {
             </div>
 
             {/* GitHub Contributions */}
-            <div className="mt-6 w-full flex flex-col md:flex-row gap-6 items-start justify-center border border-white/10 rounded-xl p-4 sm:p-6 bg-[#0d1117] relative z-10 shadow-lg">
+            <div className="mt-6 w-full flex flex-col md:flex-row gap-6 items-start justify-center border border-white/10 rounded-xl p-4 sm:p-6 bg-[var(--bg-elevated)] relative z-10 shadow-lg">
               <div className="overflow-x-auto scrollbar-none flex justify-center flex-1 w-full">
                 <GitHubCalendar
                   username="ThanakhonOonklan"
@@ -199,9 +201,10 @@ export default function About() {
                   blockSize={12}
                   blockMargin={4}
                   fontSize={12}
-                  colorScheme="dark"
+                  colorScheme={resolvedTheme === 'light' ? 'light' : 'dark'}
                   theme={{
-                    dark: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353']
+                    dark: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'],
+                    light: ['#dcdcdc', '#9be9a8', '#40c463', '#30a14e', '#216e39'],
                   }}
                 />
               </div>
@@ -214,8 +217,8 @@ export default function About() {
                     onClick={() => setGithubYear(year === currentYear ? 'last' : year)}
                     className={`px-4 py-1.5 rounded-md text-sm font-medium text-left transition-colors ${
                       (githubYear === 'last' && year === currentYear) || githubYear === year
-                        ? 'bg-[#1f6feb] text-white'
-                        : 'text-[#9CA3AF] hover:bg-white/5 hover:text-white'
+                        ? 'bg-[#1f6feb] text-[#ffffff]'
+                        : 'text-[var(--ink-muted)] hover:bg-white/5 hover:text-white'
                     }`}
                   >
                     {year}

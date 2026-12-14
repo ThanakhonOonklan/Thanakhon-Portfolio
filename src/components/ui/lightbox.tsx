@@ -145,7 +145,7 @@ export function Lightbox({
               onClick={() => setActiveIndex(i)}
               className={`relative shrink-0 rounded-md overflow-hidden transition-all duration-300 cursor-pointer border-2 ${
                 i === activeIndex
-                  ? 'border-[#F28CA6] opacity-100 scale-105'
+                  ? 'border-[var(--accent)] opacity-100 scale-105'
                   : 'border-transparent opacity-50 hover:opacity-100'
               }`}
               style={{ width: '60px', height: '60px' }}

@@ -17,14 +17,20 @@
     "hire_me": "お問い合わせ"
   },
   "hero": {
-    "caption": "JUNIOR FULL STACK DEVELOPER",
-    "intro": "モダンなアーキテクチャ、インタラクティブなデザイン、IoTソリューションを活かし、堅牢なフルスタックWebアプリケーションと快適なデジタル体験を創り出します。",
-    "tagline": "モダンなアーキテクチャ、インタラクティブなデザイン、IoTソリューションを活かし、堅牢なフルスタックWebアプリケーションと快適なデジタル体験を創り出します。",
-    "cta": "作品を見る",
-    "contact": "お問い合わせ",
-    "cta_work": "作品を見る",
-    "cta_contact": "お問い合わせ",
-    "scroll": "スクロール"
+    "intro_title": "SELF INTRODUCTION",
+    "intro_body": "みんなが待ち遠しいピザのように、僕に会えるのも楽しみにしてもらえたらうれしいです。こんにちは、タナコーンです！",
+    "place_date": "[都市], [日付]",
+    "note": "A Personal Note",
+    "role": "FRONTEND DEVELOPER",
+    "news_title": "Current News !!",
+    "news_body": "日々の暮らしからのちょっとした近況です。また近いうちにお知らせします。",
+    "quote_title": "The Question Is:",
+    "quote_body": "不可能じゃない、ただ難しいだけ",
+    "quote_credit": "— [引用元]",
+    "scroll": "SCROLL",
+    "portrait_alt": "黒いスーツ姿で笑顔でピースサインをするタナコーン・オーンクランの写真",
+    "theme_light": "ライトテーマに切り替え",
+    "theme_dark": "ダークテーマに切り替え"
   },
   "about": {
     "label": "自己紹介",
@@ -177,24 +183,54 @@
     "desc": "新しいプロジェクトやクリエイティブなアイデア、ご提案など、いつでもお話しさせてください。お気軽にご連絡ください。一緒に素晴らしいものを作りましょう。",
     "exit": "どこかをクリックすると閉じます",
     "links": [
-      { "type": "email",    "label": "Email",     "value": "thanakhonyocj@gmail.com",                          "href": "https://mail.google.com/mail/?view=cm&to=thanakhonyocj@gmail.com" },
-      { "type": "phone",    "label": "Phone",     "value": "089-614-1138",                                     "href": "tel:+66896141138" },
-      { "type": "linkedin", "label": "LinkedIn",  "value": "linkedin.com/in/thanakhon-oonklan-431766292",     "href": "https://www.linkedin.com/in/thanakhon-oonklan-431766292/" },
-      { "type": "github",   "label": "GitHub",    "value": "github.com/ThanakhonOonklan",                    "href": "https://github.com/ThanakhonOonklan" },
-      { "type": "facebook", "label": "Facebook",  "value": "facebook.com/thanakhon.oonklan",                 "href": "https://www.facebook.com/thanakhon.oonklan" },
-      { "type": "line",     "label": "Line",      "value": "089-614-1138",                                    "href": "https://line.me/ti/p/~0896141138" }
+      {
+        "type": "email",
+        "label": "Email",
+        "value": "thanakhonyocj@gmail.com",
+        "href": "https://mail.google.com/mail/?view=cm&to=thanakhonyocj@gmail.com"
+      },
+      {
+        "type": "phone",
+        "label": "Phone",
+        "value": "089-614-1138",
+        "href": "tel:+66896141138"
+      },
+      {
+        "type": "linkedin",
+        "label": "LinkedIn",
+        "value": "linkedin.com/in/thanakhon-oonklan-431766292",
+        "href": "https://www.linkedin.com/in/thanakhon-oonklan-431766292/"
+      },
+      {
+        "type": "github",
+        "label": "GitHub",
+        "value": "github.com/ThanakhonOonklan",
+        "href": "https://github.com/ThanakhonOonklan"
+      },
+      {
+        "type": "facebook",
+        "label": "Facebook",
+        "value": "facebook.com/thanakhon.oonklan",
+        "href": "https://www.facebook.com/thanakhon.oonklan"
+      },
+      {
+        "type": "line",
+        "label": "Line",
+        "value": "089-614-1138",
+        "href": "https://line.me/ti/p/~0896141138"
+      }
     ]
   },
   "ui": {
-      "role_resp": "役割と担当業務",
-      "key_features": "主な機能",
-      "results_impact": "成果と影響",
-      "tech_stack": "使用技術",
-      "view_details": "プロジェクトの詳細を見る",
-      "launch_demo": "ライブデモを開く",
-      "view_all": "すべてのプロジェクトを見る",
-      "archive_label": "アーカイブ",
-      "archive_blurb": "これまでの技術的な取り組み、システム、デジタルプロジェクトをまとめています。",
-      "back_home": "ホームに戻る"
+    "role_resp": "役割と担当業務",
+    "key_features": "主な機能",
+    "results_impact": "成果と影響",
+    "tech_stack": "使用技術",
+    "view_details": "プロジェクトの詳細を見る",
+    "launch_demo": "ライブデモを開く",
+    "view_all": "すべてのプロジェクトを見る",
+    "archive_label": "アーカイブ",
+    "archive_blurb": "これまでの技術的な取り組み、システム、デジタルプロジェクトをまとめています。",
+    "back_home": "ホームに戻る"
   }
 }

@@ -17,14 +17,20 @@
     "hire_me": "Get In Touch"
   },
   "hero": {
-    "caption": "JUNIOR FULL STACK DEVELOPER",
-    "intro": "Crafting robust full-stack web applications and seamless digital experiences with modern architecture, interactive design, and IoT solutions.",
-    "tagline": "Crafting robust full-stack web applications and seamless digital experiences with modern architecture, interactive design, and IoT solutions.",
-    "cta": "View My Work",
-    "contact": "Get In Touch",
-    "cta_work": "View My Work",
-    "cta_contact": "Get In Touch",
-    "scroll": "Scroll"
+    "intro_title": "SELF INTRODUCTION",
+    "intro_body": "Like the pizza everyone looks forward to, I hope you'll look forward to seeing me too. Hi, I'm Thanakhon!",
+    "place_date": "[City], [Date]",
+    "note": "A Personal Note",
+    "role": "FRONTEND DEVELOPER",
+    "news_title": "Current News !!",
+    "news_body": "A little update from everyday life. There's more to share soon.",
+    "quote_title": "The Question Is:",
+    "quote_body": "It's not impossible, it's just hard",
+    "quote_credit": "— [Quote credit]",
+    "scroll": "SCROLL",
+    "portrait_alt": "Portrait of Thanakhon Oonklan smiling in a black suit and making a peace sign",
+    "theme_light": "Switch to light theme",
+    "theme_dark": "Switch to dark theme"
   },
   "about": {
     "label": "ABOUT ME",
@@ -177,24 +183,54 @@
     "desc": "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Feel free to reach out — let's build something great together.",
     "exit": "Click anywhere to close this overlay",
     "links": [
-      { "type": "email",    "label": "Email",     "value": "thanakhonyocj@gmail.com",                          "href": "https://mail.google.com/mail/?view=cm&to=thanakhonyocj@gmail.com" },
-      { "type": "phone",    "label": "Phone",     "value": "089-614-1138",                                     "href": "tel:+66896141138" },
-      { "type": "linkedin", "label": "LinkedIn",  "value": "linkedin.com/in/thanakhon-oonklan-431766292",     "href": "https://www.linkedin.com/in/thanakhon-oonklan-431766292/" },
-      { "type": "github",   "label": "GitHub",    "value": "github.com/ThanakhonOonklan",                    "href": "https://github.com/ThanakhonOonklan" },
-      { "type": "facebook", "label": "Facebook",  "value": "facebook.com/thanakhon.oonklan",                 "href": "https://www.facebook.com/thanakhon.oonklan" },
-      { "type": "line",     "label": "Line",      "value": "089-614-1138",                                    "href": "https://line.me/ti/p/~0896141138" }
+      {
+        "type": "email",
+        "label": "Email",
+        "value": "thanakhonyocj@gmail.com",
+        "href": "https://mail.google.com/mail/?view=cm&to=thanakhonyocj@gmail.com"
+      },
+      {
+        "type": "phone",
+        "label": "Phone",
+        "value": "089-614-1138",
+        "href": "tel:+66896141138"
+      },
+      {
+        "type": "linkedin",
+        "label": "LinkedIn",
+        "value": "linkedin.com/in/thanakhon-oonklan-431766292",
+        "href": "https://www.linkedin.com/in/thanakhon-oonklan-431766292/"
+      },
+      {
+        "type": "github",
+        "label": "GitHub",
+        "value": "github.com/ThanakhonOonklan",
+        "href": "https://github.com/ThanakhonOonklan"
+      },
+      {
+        "type": "facebook",
+        "label": "Facebook",
+        "value": "facebook.com/thanakhon.oonklan",
+        "href": "https://www.facebook.com/thanakhon.oonklan"
+      },
+      {
+        "type": "line",
+        "label": "Line",
+        "value": "089-614-1138",
+        "href": "https://line.me/ti/p/~0896141138"
+      }
     ]
   },
   "ui": {
-      "role_resp": "Role & Responsibilities",
-      "key_features": "Key Features",
-      "results_impact": "Results & Impact",
-      "tech_stack": "Tech Stack",
-      "view_details": "View Project Details",
-      "launch_demo": "Launch Live Demo",
-      "view_all": "View All Projects",
-      "archive_label": "ARCHIVE",
-      "archive_blurb": "A complete collection of my technical work, systems, and digital projects.",
-      "back_home": "Back to Home"
+    "role_resp": "Role & Responsibilities",
+    "key_features": "Key Features",
+    "results_impact": "Results & Impact",
+    "tech_stack": "Tech Stack",
+    "view_details": "View Project Details",
+    "launch_demo": "Launch Live Demo",
+    "view_all": "View All Projects",
+    "archive_label": "ARCHIVE",
+    "archive_blurb": "A complete collection of my technical work, systems, and digital projects.",
+    "back_home": "Back to Home"
   }
 }

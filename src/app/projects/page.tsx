@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { Navbar } from '@/components/layout';
 import { TechIcon } from '@/components/projects/TechIcon';
+import { LanguageSwitcher, ThemeToggle } from '@/components/ui';
 import { useLocale, useTranslation } from '@/hooks';
 import { archiveProjects } from '@/data/archiveProjects';
 import { archiveDescriptionsJa } from '@/data/content.ja';
@@ -13,15 +13,19 @@ export default function ProjectsPage() {
 
   return (
     <main className="min-h-screen" style={{ backgroundColor: 'var(--bg-primary)' }}>
-      <Navbar />
-
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-8 xl:px-4 pt-32 pb-24">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-8 xl:px-4 pt-16 pb-24">
 
         {/* Page Header */}
         <div className="mb-16">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-3">
-            {t('ui.archive_label')}
-          </span>
+          <div className="flex items-center justify-between gap-4 mb-3">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[var(--ink-muted)] font-mono">
+              {t('ui.archive_label')}
+            </span>
+            <div className="flex items-center gap-3">
+              <LanguageSwitcher />
+              <ThemeToggle />
+            </div>
+          </div>
           <h1
             className="font-en-heading text-[48px] sm:text-[64px] md:text-[80px] font-normal tracking-wide text-white leading-tight mb-4 uppercase"
             style={{
@@ -33,7 +37,7 @@ export default function ProjectsPage() {
           </h1>
           <p
             className="max-w-xl"
-            style={{ fontSize: '16px', color: '#9CA3AF', fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
+            style={{ fontSize: '16px', color: 'var(--ink-muted)', fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
           >
             {t('ui.archive_blurb')}
           </p>
@@ -58,7 +62,7 @@ export default function ProjectsPage() {
                     fontFamily: 'var(--font-heading)',
                     fontWeight: 400,
                     letterSpacing: '0.08em',
-                    WebkitTextStroke: '1.5px rgba(255, 255, 255, 0.4)',
+                    WebkitTextStroke: '1.5px color-mix(in srgb, var(--ink) 40%, transparent)',
                     lineHeight: 1,
                   }}
                 >
@@ -82,7 +86,7 @@ export default function ProjectsPage() {
                 {/* Description */}
                 <p
                   className="text-[16px] leading-relaxed line-clamp-2"
-                  style={{ color: '#9CA3AF', fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
+                  style={{ color: 'var(--ink-muted)', fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
                 >
                   {locale === 'ja' ? archiveDescriptionsJa[project.id] ?? project.description : isEN ? project.description : project.descriptionTh}
                 </p>
@@ -100,7 +104,7 @@ export default function ProjectsPage() {
               {/* GitHub Arrow */}
               <div className="flex items-center justify-center self-center">
                 <svg
-                  className="w-4 h-4 text-[#4B5563] group-hover:text-white transition-all duration-200 shrink-0"
+                  className="w-4 h-4 text-[var(--ink-muted)] group-hover:text-white transition-all duration-200 shrink-0"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth={1.8}
@@ -119,7 +123,7 @@ export default function ProjectsPage() {
         <div className="mt-12 flex justify-start">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[14px] text-[#9CA3AF] hover:text-white transition-colors duration-200 group"
+            className="inline-flex items-center gap-2 text-[14px] text-[var(--ink-muted)] hover:text-white transition-colors duration-200 group"
             style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
           >
             <svg

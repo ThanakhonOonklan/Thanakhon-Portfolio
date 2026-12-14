@@ -188,7 +188,7 @@ export default function Contact() {
 
             {/* Contact Text & Social Icons */}
             <div className="flex flex-col justify-center items-center text-center md:col-span-6 md:items-start md:text-left w-full">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[var(--ink-muted)] font-mono mb-2">
                 {t('contact.label')}
               </span>
 
@@ -203,7 +203,7 @@ export default function Contact() {
                 className="leading-relaxed max-w-sm sm:max-w-md mx-auto md:mx-0"
                 style={{
                   fontSize: '16px',
-                  color: '#9CA3AF',
+                  color: 'var(--ink-muted)',
                   fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)',
                   fontWeight: 400,
                   marginBottom: 'clamp(24px, 3.5vh, 40px)',
