@@ -18,8 +18,9 @@ interface ExperienceItem {
   skills: string[];
 }
 
+// Keyed by position in experience.items (0 = Japan System, no photos yet).
 const EXPERIENCE_IMAGE_SETS: Record<number, string[]> = {
-  0: [
+  1: [
     '/images/projects/Robot/07-blue-robot-arm-station.jpg',
     '/images/projects/Robot/01-orange-robot-arm-cell.jpg',
     '/images/projects/Robot/02-white-robot-arm-operator.jpg',
@@ -28,7 +29,7 @@ const EXPERIENCE_IMAGE_SETS: Record<number, string[]> = {
     '/images/projects/Robot/05-nachi-robot-arm.jpg',
     '/images/projects/Robot/06-orange-robot-training-station.jpg',
   ],
-  1: [
+  2: [
     '/images/projects/Internship/01-upskill-workshop-group-photo.jpg',
     '/images/projects/Internship/02-students-robot-arm-class.jpg',
     '/images/projects/Internship/03-teaching-students-robot-car.jpg',
@@ -40,7 +41,7 @@ const EXPERIENCE_IMAGE_SETS: Record<number, string[]> = {
     '/images/projects/Internship/09-workshop-banner-photo.jpg',
     '/images/projects/Internship/10-coding-at-desk.jpg',
   ],
-  2: [
+  3: [
     '/images/projects/IotEquipmentSystem-Project/01-dashboard.webp',
     '/images/projects/IotEquipmentSystem-Project/02-borrow-equipment.webp',
     '/images/projects/IotEquipmentSystem-Project/03-equipment-list.webp',
@@ -48,7 +49,7 @@ const EXPERIENCE_IMAGE_SETS: Record<number, string[]> = {
     '/images/projects/IotEquipmentSystem-Project/05-return-equipment.jpg',
     '/images/projects/IotEquipmentSystem-Project/06-users.webp',
   ],
-  3: [
+  4: [
     '/images/projects/Footstep-Piezoelectric-Energy-Harvesting/01-piezo-sensors.jpg',
     '/images/projects/Footstep-Piezoelectric-Energy-Harvesting/02-breadboard-circuit.jpg',
     '/images/projects/Footstep-Piezoelectric-Energy-Harvesting/03-breadboard-circuit-led-on.jpg',

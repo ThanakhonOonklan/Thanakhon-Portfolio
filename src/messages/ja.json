@@ -83,6 +83,25 @@
     "items": [
       {
         "year": "2026",
+        "company": "Japan System (Thailand)",
+        "role": "ジュニア フルスタック開発者",
+        "description": [
+          "工場や業務向けのERP Webアプリケーションを開発し、フロントエンドの画面とバックエンドのAPIの両方を担当",
+          "Webアプリ、REST API、スタッフ用モバイルアプリからなる保育園管理システムを開発し、日本語・英語・タイ語に対応",
+          "自動テストと操作マニュアルを作成し、機能の動作確認と顧客への納品準備を実施"
+        ],
+        "skills": [
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "MySQL",
+          "Prisma"
+        ]
+      },
+      {
+        "year": "2026",
         "company": "第31回全国技能競技大会",
         "role": "Industrial Robot Control",
         "description": [

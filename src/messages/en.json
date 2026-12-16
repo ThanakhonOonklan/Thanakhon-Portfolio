@@ -83,6 +83,25 @@
     "items": [
       {
         "year": "2026",
+        "company": "Japan System (Thailand)",
+        "role": "Junior Full Stack Developer",
+        "description": [
+          "Developing ERP web applications for factory and business operations, covering both frontend screens and backend APIs",
+          "Building a nursery management system across a web app, REST API and a staff mobile app, with Japanese, English and Thai localization",
+          "Writing automated tests and user manuals so features are verified and ready for clients"
+        ],
+        "skills": [
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "MySQL",
+          "Prisma"
+        ]
+      },
+      {
+        "year": "2026",
         "company": "31st National Skills Competition",
         "role": "Industrial Robot Control",
         "description": [
