@@ -58,7 +58,7 @@ export default function OtherSkills() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 xl:px-4">
         {/* Section Header */}
         <div className="mb-12 sm:mb-16">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[var(--ink-muted)] font-mono mb-2 gsap-reveal">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2 gsap-reveal">
             {t('other_skills.label')}
           </span>
           <h2
@@ -94,7 +94,7 @@ export default function OtherSkills() {
                       </span>
                       <span
                         className="text-[12px] sm:text-[13px] font-mono tracking-wider"
-                        style={{ color: 'var(--ink-muted)' }}
+                        style={{ color: '#9CA3AF' }}
                       >
                         {item.year}
                       </span>
@@ -118,7 +118,7 @@ export default function OtherSkills() {
                     className="leading-relaxed"
                     style={{
                       fontSize: '16px',
-                      color: 'var(--ink-muted)',
+                      color: '#9CA3AF',
                       fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)',
                       fontWeight: 400,
                     }}
@@ -129,7 +129,7 @@ export default function OtherSkills() {
                   {/* Tools / Tech Used */}
                   {item.tools && item.tools.length > 0 && (
                     <div className="pt-2">
-                      <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--ink-muted)] font-mono mb-3">
+                      <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF] font-mono mb-3">
                         {isEN ? 'Tools Used' : 'เครื่องมือที่ใช้'}
                       </span>
                       <div className="flex flex-wrap items-center gap-3">

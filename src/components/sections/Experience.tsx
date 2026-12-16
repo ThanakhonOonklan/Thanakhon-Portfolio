@@ -176,7 +176,7 @@ export default function Experience() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 xl:px-4">
         {/* Section Header */}
         <div className="mb-12 sm:mb-16">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[var(--ink-muted)] font-mono mb-2 gsap-reveal">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2 gsap-reveal">
             {t('experience.label')}
           </span>
           <h2
@@ -264,14 +264,14 @@ export default function Experience() {
 
                         {/* Description / Responsibilities */}
                         <div>
-                          <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--ink-muted)] font-mono mb-3">
+                          <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF] font-mono mb-3">
                             {t('experience.description_label')}
                           </span>
                           <ul className="flex flex-col gap-2">
                             {exp.description.map((item, i) => (
                               <li
                                 key={i}
-                                className="text-[var(--ink-muted)] leading-relaxed flex items-start gap-3"
+                                className="text-[#9CA3AF] leading-relaxed flex items-start gap-3"
                                 style={{
                                   fontSize: '15px',
                                   fontWeight: 400,
@@ -288,7 +288,7 @@ export default function Experience() {
                         {/* Skills with TechIcon */}
                         {exp.skills && exp.skills.length > 0 && (
                           <div className="pt-2">
-                            <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--ink-muted)] font-mono mb-3">
+                            <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF] font-mono mb-3">
                               {t('experience.skills_label')}
                             </span>
                             <div className="flex flex-wrap items-center gap-3">

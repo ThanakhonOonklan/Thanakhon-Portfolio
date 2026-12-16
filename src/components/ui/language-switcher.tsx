@@ -37,7 +37,7 @@ const OPTIONS: { code: Locale; label: string }[] = [
   { code: 'ja', label: '日本語' },
 ];
 
-export default function LanguageSwitcher({ align = 'right' }: { align?: 'left' | 'right' }) {
+export default function LanguageSwitcher() {
   const { locale, setLocale } = useLocale();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -66,7 +66,7 @@ export default function LanguageSwitcher({ align = 'right' }: { align?: 'left' |
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Language: ${current.label}`}
-        className="flex items-center gap-1.5 px-1.5 py-1 rounded-md text-white/60 focus-visible:outline-2 focus-visible:outline-white hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+        className="flex items-center gap-1.5 px-1.5 py-1 rounded-md text-white/60 hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
       >
         <span className="block h-4 w-6 overflow-hidden rounded-[3px]">{FLAGS[current.code]}</span>
         <svg
@@ -85,7 +85,7 @@ export default function LanguageSwitcher({ align = 'right' }: { align?: 'left' |
         <ul
           role="listbox"
           aria-label="Language"
-          className={`absolute ${align === 'left' ? 'left-0' : 'right-0'} top-full mt-2 min-w-[150px] rounded-xl bg-[var(--bg-elevated)]/95 backdrop-blur-2xl border border-white/10 p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.25)] z-50`}
+          className="absolute right-0 top-full mt-2 min-w-[150px] rounded-xl bg-[#12141C]/95 backdrop-blur-2xl border border-white/10 p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.85)] z-50"
         >
           {OPTIONS.map(({ code, label }) => (
             <li key={code} role="option" aria-selected={locale === code}>
@@ -102,7 +102,7 @@ export default function LanguageSwitcher({ align = 'right' }: { align?: 'left' |
                 <span className="block h-4 w-6 overflow-hidden rounded-[3px]">{FLAGS[code]}</span>
                 <span className="flex-1 text-left">{label}</span>
                 {locale === code && (
-                  <svg className="w-3.5 h-3.5 text-[var(--accent)]" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="w-3.5 h-3.5 text-[#F28CA6]" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                   </svg>
                 )}

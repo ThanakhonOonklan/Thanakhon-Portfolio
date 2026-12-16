@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Allura, Anton, Bodoni_Moda, Crimson_Pro, Inter, Noto_Sans_JP, Sarabun } from "next/font/google";
+import { Anton, Inter, Noto_Sans_JP, Sarabun } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/providers";
 import { SITE_CONFIG } from "@/constants";
@@ -33,11 +33,6 @@ const notoJp = Noto_Sans_JP({
   display: "swap",
   preload: false,
 });
-
-// Hero-only faces: high-contrast display serif, text serif and signature script.
-const bodoni = Bodoni_Moda({ variable: "--font-display", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
-const crimson = Crimson_Pro({ variable: "--font-serif", subsets: ["latin"], weight: ["400", "600", "700"], style: ["normal", "italic"], display: "swap" });
-const allura = Allura({ variable: "--font-script", subsets: ["latin"], weight: "400", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
@@ -78,7 +73,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${anton.variable} ${inter.variable} ${sarabun.variable} ${notoJp.variable} ${bodoni.variable} ${crimson.variable} ${allura.variable} bg-black text-white antialiased`}
+        className={`${anton.variable} ${inter.variable} ${sarabun.variable} ${notoJp.variable} bg-black text-white antialiased`}
         suppressHydrationWarning
       >
         <AppProviders>

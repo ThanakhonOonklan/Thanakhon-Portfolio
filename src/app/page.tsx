@@ -1,3 +1,4 @@
+import { Navbar } from '@/components/layout';
 import { WavyBackground } from '@/components/ui';
 import {
   Hero,
@@ -14,6 +15,7 @@ import {
 export default function Home() {
   return (
     <main className="min-h-screen relative" style={{ backgroundColor: 'var(--bg-primary)' }}>
+      <Navbar />
       <Hero />
       {/* Post-Hero Container with Wavy Curved Background Lines */}
       <div className="relative">

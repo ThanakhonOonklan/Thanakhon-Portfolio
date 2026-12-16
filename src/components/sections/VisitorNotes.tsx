@@ -109,7 +109,7 @@ export default function VisitorNotes() {
               className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 flex flex-col gap-4"
             >
               <label className="flex flex-col gap-1.5">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--ink-muted)]">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#9CA3AF]">
                   {t('visitor_notes.name_label')}
                 </span>
                 <input
@@ -123,7 +123,7 @@ export default function VisitorNotes() {
                 />
               </label>
               <label className="flex flex-col gap-1.5">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--ink-muted)]">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#9CA3AF]">
                   {t('visitor_notes.text_label')}
                 </span>
                 <textarea
@@ -177,7 +177,7 @@ export default function VisitorNotes() {
           {/* Right: list */}
           <div>
             <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-5">
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--ink-muted)]">
+              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#9CA3AF]">
                 {t('visitor_notes.panel_label')}
               </span>
               <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-mono text-white/80">

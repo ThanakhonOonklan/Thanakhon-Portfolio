@@ -84,7 +84,7 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
               </span>
               <span
                 className="text-[12px] sm:text-[13px] font-mono tracking-wider"
-                style={{ color: 'var(--ink-muted)' }}
+                style={{ color: '#9CA3AF' }}
               >
                 {project.year}
               </span>
@@ -104,7 +104,7 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
           {/* Short description */}
           <p
             className="font-[family-name:var(--font-body)] leading-relaxed"
-            style={{ fontSize: '16px', color: 'var(--ink-muted)' }}
+            style={{ fontSize: '16px', color: '#9CA3AF' }}
           >
             {subtitle}
           </p>
@@ -125,7 +125,7 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
                   {whatIDid.map((item, idx) => (
                     <li
                       key={idx}
-                      className="text-[var(--ink-muted)] leading-relaxed flex items-start gap-3"
+                      className="text-[#9CA3AF] leading-relaxed flex items-start gap-3"
                       style={{ fontSize: '16px', fontWeight: 400, fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
                     >
                       <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-white/20" />
@@ -149,7 +149,7 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
                   {features.map((item, idx) => (
                     <li
                       key={idx}
-                      className="text-[var(--ink-muted)] leading-relaxed flex items-start gap-3"
+                      className="text-[#9CA3AF] leading-relaxed flex items-start gap-3"
                       style={{ fontSize: '16px', fontWeight: 400, fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
                     >
                       <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-white/20" />
@@ -173,7 +173,7 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
                   {results.map((item, idx) => (
                     <li
                       key={idx}
-                      className="text-[var(--ink-muted)] leading-relaxed flex items-start gap-3"
+                      className="text-[#9CA3AF] leading-relaxed flex items-start gap-3"
                       style={{ fontSize: '16px', fontWeight: 400, fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
                     >
                       <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-white/20" />
@@ -209,7 +209,7 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-4 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 transition-all duration-200 group"
-                style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)', fontSize: '14px', color: 'var(--text-secondary)' }}
+                style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)', fontSize: '14px', color: '#c9d1d9' }}
               >
                 <GithubIcon className="w-4 h-4 shrink-0" />
                 <span>{t('ui.view_details')}</span>
