@@ -1,0 +1,4 @@
+- Do not add or keep visitor tracking; the owner confirmed removing it completely.
+- Leave the Contact section unchanged when adding the Visitor Notes section before it.
+- Leave `src/components/reactbits/` untouched; it is vendored upstream code.
+- Store visitor notes in Upstash Redis, which the project already uses.
