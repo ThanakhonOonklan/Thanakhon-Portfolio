@@ -110,7 +110,7 @@ export default function About() {
                 {t('about.avatar_name')}
               </h3>
               <Image
-                src="/images/about/badge.png"
+                src="/images/about/badge.svg"
                 alt="Verified"
                 width={24}
                 height={24}

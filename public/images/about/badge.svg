@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="79" y1="79" x2="433" y2="433">
+      <stop offset="0" stop-color="#7ECCFF"/>
+      <stop offset="1" stop-color="#1E7FFF"/>
+    </linearGradient>
+    <!-- Four rounded squares, each turned 22.5 degrees, make the 16 points; the tick is cut out. -->
+    <mask id="badge" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <g fill="#fff">
+        <rect x="79" y="79" width="354" height="354" rx="18"/>
+        <rect x="79" y="79" width="354" height="354" rx="18" transform="rotate(22.5 256 256)"/>
+        <rect x="79" y="79" width="354" height="354" rx="18" transform="rotate(45 256 256)"/>
+        <rect x="79" y="79" width="354" height="354" rx="18" transform="rotate(67.5 256 256)"/>
+      </g>
+      <path d="M191 256l51 52 79-104" fill="none" stroke="#000" stroke-width="53" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <path fill="url(#blue)" mask="url(#badge)" d="M0 0h512v512H0z"/>
+</svg>
