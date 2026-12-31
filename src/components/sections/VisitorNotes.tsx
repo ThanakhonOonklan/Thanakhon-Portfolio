@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation, useLocale } from '@/hooks';
 
 interface Note {
@@ -27,24 +27,20 @@ export default function VisitorNotes() {
   const [status, setStatus] = useState<Status>('idle');
   const [errorKey, setErrorKey] = useState('err_server');
 
-  const load = useCallback(async () => {
-    try {
-      const res = await fetch('/api/notes', { cache: 'no-store' });
-      if (!res.ok) throw new Error();
-      const data = await res.json();
-      setNotes(data.notes ?? []);
-      setTotal(data.total ?? 0);
-      setLoadFailed(false);
-    } catch {
-      setLoadFailed(true);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    load();
-  }, [load]);
+    fetch('/api/notes', { cache: 'no-store' })
+      .then((res) => {
+        if (!res.ok) throw new Error();
+        return res.json();
+      })
+      .then((data) => {
+        setNotes(data.notes ?? []);
+        setTotal(data.total ?? 0);
+        setLoadFailed(false);
+      })
+      .catch(() => setLoadFailed(true))
+      .finally(() => setLoading(false));
+  }, []);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
