@@ -152,7 +152,7 @@ export default function Contact() {
                         fill="none"
                       />
                     </defs>
-                    <text className="fill-[color:var(--accent)] opacity-60 font-[family-name:var(--font-body)] text-[9.5px] uppercase tracking-[0.25em] font-medium">
+                    <text className="fill-[color:var(--accent)] opacity-60 font-[family-name:var(--font-body)] text-[9.5px] uppercase tracking-[0.18em] font-medium">
                       <textPath href="#contactTextCircle" startOffset="0%">
                         {t('contact.badge')}
                       </textPath>
@@ -188,7 +188,7 @@ export default function Contact() {
 
             {/* Contact Text & Social Icons */}
             <div className="flex flex-col justify-center items-center text-center md:col-span-6 md:items-start md:text-left w-full">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2">
+              <span className="block text-[13px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF] font-mono mb-2">
                 {t('contact.label')}
               </span>
 
@@ -264,7 +264,7 @@ export default function Contact() {
                 <a
                   href={isEN ? '/resume/CV-Thanakhon-Oonklan-EN.pdf' : '/resume/CV-Thanakhon-Oonklan-TH.pdf'}
                   download={isEN ? 'CV-Thanakhon-Oonklan-EN.pdf' : 'CV-Thanakhon-Oonklan-TH.pdf'}
-                  className="inline-flex items-center gap-2 px-7 h-11 text-[11px] font-semibold tracking-[0.2em] uppercase rounded-full !bg-white !text-black border border-white hover:!bg-transparent hover:!text-white transition-colors duration-300 shadow-md cursor-pointer select-none"
+                  className="inline-flex items-center gap-2 px-7 h-11 text-[13px] font-semibold tracking-[0.2em] uppercase rounded-full !bg-white !text-black border border-white hover:!bg-transparent hover:!text-white transition-colors duration-300 shadow-md cursor-pointer select-none"
                   style={{ fontFamily: 'var(--font-body)' }}
                 >
                   <span>Download Resume</span>

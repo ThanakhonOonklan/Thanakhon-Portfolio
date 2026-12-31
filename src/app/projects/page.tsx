@@ -19,7 +19,7 @@ export default function ProjectsPage() {
 
         {/* Page Header */}
         <div className="mb-16">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-3">
+          <span className="block text-[13px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF] font-mono mb-3">
             {t('ui.archive_label')}
           </span>
           <h1
