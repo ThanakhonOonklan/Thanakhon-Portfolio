@@ -6,6 +6,7 @@ import { useLocale, useTranslation } from '@/hooks';
 import { projectsJa } from '@/data/content.ja';
 import { TechIcon } from './TechIcon';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { registerGSAP } from '@/lib/gsap';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -33,6 +34,12 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
   const whatIDid = ja?.whatIDid ?? (isEN && project.whatIDidEn ? project.whatIDidEn : project.whatIDid);
   const features = ja?.features ?? (isEN && project.featuresEn ? project.featuresEn : project.features);
   const results = ja?.results ?? (isEN && project.resultsEn ? project.resultsEn : project.results);
+
+  const details = [
+    { heading: t('ui.role_resp'), items: whatIDid },
+    { heading: t('ui.key_features'), items: features },
+    { heading: t('ui.results_impact'), items: results },
+  ].filter((d) => d.items?.length);
 
   const allImages = project.images && project.images.length > 0
     ? project.images
@@ -67,7 +74,7 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
       <article
         id={`project-${project.id}`}
         ref={rowRef}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-10 py-8 sm:py-16 relative scroll-mt-28"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-10 py-6 sm:py-10 relative scroll-mt-28"
       >
         {/* ── Content Side (40%) ── */}
         <div
@@ -77,13 +84,13 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
           <div>
             <div className="flex items-center justify-between gap-3 mb-1.5">
               <span
-                className="text-[11px] font-semibold uppercase tracking-[0.25em] font-mono"
+                className="text-[13px] font-semibold uppercase tracking-[0.18em] font-mono"
                 style={{ color: 'var(--accent)' }}
               >
                 {project.category}
               </span>
               <span
-                className="text-[12px] sm:text-[13px] font-mono tracking-wider"
+                className="text-[13px] sm:text-[14px] font-mono tracking-wider"
                 style={{ color: '#9CA3AF' }}
               >
                 {project.year}
@@ -104,105 +111,28 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
           {/* Short description */}
           <p
             className="font-[family-name:var(--font-body)] leading-relaxed"
-            style={{ fontSize: '16px', color: '#9CA3AF' }}
+            style={{ fontSize: '16px', color: '#B4BAC4' }}
           >
             {subtitle}
           </p>
 
-          {/* Details Section */}
-          <div className="flex flex-col gap-6 border-t border-white/[0.05] pt-6">
-
-            {/* What I Did */}
-            {whatIDid && whatIDid.length > 0 && (
-              <div>
-                <h4
-                  className="font-en-body text-[18px] font-bold text-white uppercase tracking-wider"
-                  style={{ fontFamily: 'var(--font-body)', marginBottom: '16px' }}
-                >
-                  {t('ui.role_resp')}
-                </h4>
-                <ul className="flex flex-col gap-1.5">
-                  {whatIDid.map((item, idx) => (
-                    <li
-                      key={idx}
-                      className="text-[#9CA3AF] leading-relaxed flex items-start gap-3"
-                      style={{ fontSize: '16px', fontWeight: 400, fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-white/20" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Features */}
-            {features && features.length > 0 && (
-              <div>
-                <h4
-                  className="font-en-body text-[18px] font-bold text-white uppercase tracking-wider"
-                  style={{ fontFamily: 'var(--font-body)', marginBottom: '16px' }}
-                >
-                  {t('ui.key_features')}
-                </h4>
-                <ul className="flex flex-col gap-1.5">
-                  {features.map((item, idx) => (
-                    <li
-                      key={idx}
-                      className="text-[#9CA3AF] leading-relaxed flex items-start gap-3"
-                      style={{ fontSize: '16px', fontWeight: 400, fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-white/20" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Results */}
-            {results && results.length > 0 && (
-              <div>
-                <h4
-                  className="font-en-body text-[18px] font-bold text-white uppercase tracking-wider"
-                  style={{ fontFamily: 'var(--font-body)', marginBottom: '16px' }}
-                >
-                  {t('ui.results_impact')}
-                </h4>
-                <ul className="flex flex-col gap-1.5">
-                  {results.map((item, idx) => (
-                    <li
-                      key={idx}
-                      className="text-[#9CA3AF] leading-relaxed flex items-start gap-3"
-                      style={{ fontSize: '16px', fontWeight: 400, fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-white/20" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Tech Stack */}
-            <div>
-              <h4
-                className="font-en-body text-[18px] font-bold text-white uppercase tracking-wider"
-                style={{ fontFamily: 'var(--font-body)', marginBottom: '16px' }}
-              >
-                {t('ui.tech_stack')}
-              </h4>
-              <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
-                {project.techStack.map((tech) => (
-                  <TechIcon key={tech} tech={tech} />
-                ))}
-              </div>
+          {/* Tech Stack */}
+          <div>
+            <h4
+              className="font-en-body text-[13px] font-semibold uppercase tracking-[0.12em] text-[#9CA3AF] mb-3"
+              style={{ fontFamily: 'var(--font-body)' }}
+            >
+              {t('ui.tech_stack')}
+            </h4>
+            <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
+              {project.techStack.map((tech) => (
+                <TechIcon key={tech} tech={tech} />
+              ))}
             </div>
-
           </div>
 
           {/* Action links */}
-          <div className="flex flex-wrap items-center gap-3 pt-4 mt-auto border-t border-white/[0.05]">
+          <div className="flex flex-wrap items-center gap-3">
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
@@ -237,6 +167,53 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
               </a>
             )}
           </div>
+
+          {/* Long details stay closed so the list of projects is quick to scan */}
+          {details.length > 0 && (
+            <details className="group/details border-t border-white/10 pt-4" onToggle={() => ScrollTrigger.refresh()}>
+              <summary
+                className="flex w-fit cursor-pointer list-none items-center gap-2 py-1 text-[15px] font-medium text-white [&::-webkit-details-marker]:hidden"
+                style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
+              >
+                <span className="group-open/details:hidden">{t('ui.read_more')}</span>
+                <span className="hidden group-open/details:inline">{t('ui.read_less')}</span>
+                <svg
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-open/details:rotate-180"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <div className="flex flex-col gap-6 pt-5">
+                {details.map(({ heading, items }) => (
+                  <div key={heading}>
+                    <h4
+                      className="font-en-body text-[16px] font-bold text-white mb-3"
+                      style={{ fontFamily: 'var(--font-body)', textTransform: 'none' }}
+                    >
+                      {heading}
+                    </h4>
+                    <ul className="flex flex-col gap-2">
+                      {items.map((item, idx) => (
+                        <li
+                          key={idx}
+                          className="text-[#B4BAC4] leading-relaxed flex items-start gap-3"
+                          style={{ fontSize: '16px', fontWeight: 400, fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full mt-2.5 shrink-0 bg-white/40" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </details>
+          )}
         </div>
 
         {/* ── Image Side: Gallery with thumbnails (60%, Sticky scroll on desktop only) ── */}
@@ -264,7 +241,7 @@ export function ProjectCaseStudy({ project, index }: ProjectCaseStudyProps) {
                 {/* Image counter */}
                 {allImages.length > 1 && (
                   <div className="absolute top-3 right-3 z-20 pointer-events-none">
-                    <span className="text-[11px] text-white/80 bg-black/60 backdrop-blur-sm rounded-full px-2.5 py-1 border border-white/15 font-[family-name:var(--font-body)] tracking-wider">
+                    <span className="text-[13px] text-white/80 bg-black/60 backdrop-blur-sm rounded-full px-2.5 py-1 border border-white/15 font-[family-name:var(--font-body)] tracking-wider">
                       {selectedIndex + 1} / {allImages.length}
                     </span>
                   </div>

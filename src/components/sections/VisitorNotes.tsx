@@ -82,7 +82,7 @@ export default function VisitorNotes() {
 
   const font = { fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' };
   const field =
-    'w-full rounded-xl border border-white/10 bg-black/60 px-3.5 py-2.5 text-[14px] text-white placeholder:text-white/25 focus:outline-none focus:border-white/30';
+    'w-full rounded-xl border border-white/10 bg-black/60 px-3.5 py-2.5 text-[14px] text-white placeholder:text-white/50 focus:outline-none focus:border-white/30';
 
   return (
     <section
@@ -105,7 +105,7 @@ export default function VisitorNotes() {
               className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 flex flex-col gap-4"
             >
               <label className="flex flex-col gap-1.5">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#9CA3AF]">
+                <span className="text-[13px] font-mono uppercase tracking-wider text-[#9CA3AF]">
                   {t('visitor_notes.name_label')}
                 </span>
                 <input
@@ -119,7 +119,7 @@ export default function VisitorNotes() {
                 />
               </label>
               <label className="flex flex-col gap-1.5">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#9CA3AF]">
+                <span className="text-[13px] font-mono uppercase tracking-wider text-[#9CA3AF]">
                   {t('visitor_notes.text_label')}
                 </span>
                 <textarea
@@ -131,7 +131,7 @@ export default function VisitorNotes() {
                   placeholder={t('visitor_notes.text_ph')}
                   onChange={(e) => setText(e.target.value)}
                 />
-                <span className="self-end text-[11px] font-mono text-white/30">{text.length}/500</span>
+                <span className="self-end text-[13px] font-mono text-white/60">{text.length}/500</span>
               </label>
 
               {/* Honeypot: hidden from people and assistive tech, bots fill it in */}
@@ -148,12 +148,12 @@ export default function VisitorNotes() {
 
               <div role="status" aria-live="polite" className="min-h-0">
                 {status === 'success' && (
-                  <p className="rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-[13px] text-emerald-300" style={font}>
+                  <p className="rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-[14px] text-emerald-300" style={font}>
                     {t('visitor_notes.success')}
                   </p>
                 )}
                 {status === 'error' && (
-                  <p className="rounded-lg border border-red-500/25 bg-red-500/10 px-3 py-2 text-[13px] text-red-300" style={font}>
+                  <p className="rounded-lg border border-red-500/25 bg-red-500/10 px-3 py-2 text-[14px] text-red-300" style={font}>
                     {t(`visitor_notes.${errorKey}`)}
                   </p>
                 )}
@@ -173,29 +173,29 @@ export default function VisitorNotes() {
           {/* Right: list */}
           <div>
             <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-5">
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#9CA3AF]">
+              <span className="text-[13px] font-mono uppercase tracking-[0.2em] text-[#9CA3AF]">
                 {t('visitor_notes.panel_label')}
               </span>
-              <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-mono text-white/80">
+              <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[13px] font-mono text-white/80">
                 {total} {t('visitor_notes.entries')}
               </span>
             </div>
 
             <div className="flex flex-col gap-3 max-h-[640px] overflow-y-auto pr-1 custom-scrollbar" data-lenis-prevent>
-              {loading && <p className="text-[14px] text-white/40" style={font}>{t('visitor_notes.loading')}</p>}
+              {loading && <p className="text-[14px] text-white/60" style={font}>{t('visitor_notes.loading')}</p>}
               {!loading && loadFailed && <p className="text-[14px] text-red-300/80" style={font}>{t('visitor_notes.load_error')}</p>}
               {!loading && !loadFailed && notes.length === 0 && (
-                <p className="text-[14px] text-white/40" style={font}>{t('visitor_notes.empty')}</p>
+                <p className="text-[14px] text-white/60" style={font}>{t('visitor_notes.empty')}</p>
               )}
               {notes.map((n) => (
                 <article key={n.id} className="flex gap-3.5 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-                  <div className="h-9 w-9 shrink-0 rounded-lg border border-white/10 bg-white/10 flex items-center justify-center text-[12px] font-mono font-bold text-white">
+                  <div className="h-9 w-9 shrink-0 rounded-lg border border-white/10 bg-white/10 flex items-center justify-center text-[13px] font-mono font-bold text-white">
                     {initials(n.name)}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-3">
                       <h3 className="truncate text-[14px] font-semibold text-white" style={font}>{n.name}</h3>
-                      <time dateTime={n.createdAt} className="shrink-0 text-[11px] font-mono text-white/35">
+                      <time dateTime={n.createdAt} className="shrink-0 text-[13px] font-mono text-white/60">
                         {fmt(n.createdAt)}
                       </time>
                     </div>

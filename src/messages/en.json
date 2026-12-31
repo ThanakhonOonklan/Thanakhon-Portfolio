@@ -29,17 +29,16 @@
   "about": {
     "label": "ABOUT ME",
     "headline": "BIOGRAPHY",
-    "role_title": "Full Stack Developer",
-    "university": "King Mongkut's University of Technology",
+    "role_title": "Junior Full Stack Developer",
+    "university": "King Mongkut's University of Technology North Bangkok",
     "avatar_name": "THANAKHON OONKLAN",
     "stat_projects_label": "PROJECTS",
-    "stat_projects_val": "6",
     "stat_certificates_label": "CERTIFICATES",
     "stat_certificates_val": "7",
     "stat_education_label": "KMUTNB IT GRADUATED",
     "stat_education_val": "2026",
     "bio_heading": "About Me",
-    "bio_intro": "Hello! I am **Thanakhon Oonklan**, nicknamed **“JJ”**, a developer constantly honing my skills toward becoming a **Full Stack Developer**. I possess a solid foundation and particular interest in Frontend Development, UI/UX Design, and Web Application Development, with hands-on experience building real-world projects using technologies such as Next.js, React, Node.js, and TypeScript. Currently, I am expanding my knowledge in **Backend Development** to develop comprehensive capabilities across both frontend and backend. Furthermore, I have a strong interest in IoT and Robotics, enabling me to bridge the gap between software and hardware and apply multidisciplinary knowledge to engineering projects. I graduated with a Bachelor's Degree from **King Mongkut's University of Technology North Bangkok (Prachinburi Campus)** in **Bachelor of Industrial Technology (Industrial Technology and Management)**.",
+    "bio_intro": "Hi! I am **Thanakhon Oonklan**, nicknamed **“JJ”**, a **Junior Full Stack Developer** at **Japan System (Thailand)**. I build web applications with Next.js, React, Node.js and TypeScript, and I also enjoy IoT and robotics projects. I graduated in 2026 from **King Mongkut's University of Technology North Bangkok (Prachinburi Campus)** with a Bachelor of Industrial Technology (Industrial Technology and Management).",
     "bio_edu_label": "Education",
     "bio_edu_desc": "King Mongkut's University of Technology North Bangkok (Prachinburi Campus), Bachelor of Industrial Technology Program in Industrial Technology and Management.",
     "bio_exp_label": "Experience",
@@ -47,7 +46,6 @@
     "bio_rec_label": "Recognition",
     "bio_rec_desc": "2nd Place Award in National Contest of the New Generation (ESP32 Robot Controller).",
     "resume_prefix": "Want to know more about my experience?",
-    "resume_link": "Download my resume",
     "currently_label": "CURRENTLY",
     "currently_building_title": "Building",
     "currently_building_desc": "Web & digital projects",
@@ -67,13 +65,12 @@
   },
   "other_skills": {
     "label": "Design & Capabilities",
-    "title": "Other Skills",
     "tools_label": "Tools Used",
     "view_image": "View Image"
   },
   "skills_section": {
     "label": "Technologies & Tools",
-    "title": "TECH STACK"
+    "title": "SKILLS"
   },
   "experience": {
     "label": "Career Journey",
@@ -166,7 +163,8 @@
   },
   "certificates": {
     "label": "Certifications",
-    "title": "CERTIFICATES"
+    "title": "CERTIFICATES",
+    "show_all": "Show all certificates"
   },
   "visitor_notes": {
     "title": "Visitor Notes",
@@ -192,8 +190,7 @@
   "contact": {
     "label": "Get In Touch",
     "title": "CONTACT",
-    "badge": "• CONTACT • CONTACT • CONTACT • CONTACT • CONTACT • CONTACT",
-    "desc": "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Feel free to reach out — let's build something great together.",
+    "desc": "Have a job or project in mind, or just want to swap ideas? Send me a message. I'm always happy to talk.",
     "exit": "Click anywhere to close this overlay",
     "links": [
       { "type": "email",    "label": "Email",     "value": "thanakhonyocj@gmail.com",                          "href": "https://mail.google.com/mail/?view=cm&to=thanakhonyocj@gmail.com" },
@@ -214,6 +211,10 @@
       "view_all": "View All Projects",
       "archive_label": "ARCHIVE",
       "archive_blurb": "A complete collection of my technical work, systems, and digital projects.",
-      "back_home": "Back to Home"
+      "back_home": "Back to Home",
+    "view_details": "View code on GitHub",
+    "launch_demo": "Open live website",
+    "read_more": "Read more details",
+    "read_less": "Show less"
   }
 }

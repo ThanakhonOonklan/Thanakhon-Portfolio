@@ -2,46 +2,20 @@
 
 import { useState } from 'react';
 import { certificates } from '@/data/certificates';
-import { useTranslation } from '@/hooks';
+import { useLocale, useTranslation } from '@/hooks';
 import { Lightbox } from '@/components/ui';
 import type { Certificate } from '@/types';
 import Image from 'next/image';
+
+const INITIAL_COUNT = 6;
 
 export default function Certificates() {
   const { t } = useTranslation();
   const [activeCert, setActiveCert] = useState<Certificate | null>(null);
 
-  const certList = certificates.filter((c) => !!c.imageUrl);
-  const landscape = certList.filter((c) => !c.isPortrait);
-  const portrait = certList.filter((c) => c.isPortrait);
-
-  const renderCert = (cert: Certificate, heightClass: string) => (
-    <div
-      key={cert.id}
-      className="group relative flex items-center justify-center cursor-pointer"
-      onClick={() => setActiveCert(cert)}
-      role="button"
-      aria-label={`View ${cert.title}`}
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter') setActiveCert(cert);
-      }}
-    >
-      {/* Image only (no frame/background) */}
-      <div className="relative max-w-full">
-        <Image
-          src={cert.imageUrl!}
-          alt={cert.title}
-          width={cert.isPortrait ? 1131 : 1600}
-          height={cert.isPortrait ? 1600 : 1131}
-          sizes={cert.isPortrait ? "(min-width: 640px) 260px, 70vw" : "(min-width: 1024px) 380px, (min-width: 640px) 45vw, 100vw"}
-          className={`block w-auto max-w-full rounded-md shadow-xl ${heightClass}`}
-        />
-    
-      </div>
-    </div>
-  );
-
+  const [showAll, setShowAll] = useState(false);
+  const { isEN } = useLocale();
+  const shown = showAll ? certificates : certificates.slice(0, INITIAL_COUNT);
 
   return (
     <section
@@ -55,7 +29,7 @@ export default function Certificates() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 xl:px-4">
         {/* Section Header */}
         <div className="mb-12 sm:mb-16">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2">
+          <span className="block text-[13px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF] font-mono mb-2">
             {t('certificates.label')}
           </span>
           <h2
@@ -66,17 +40,46 @@ export default function Certificates() {
           </h2>
         </div>
 
-        {/* Grouped by orientation so every row has matching heights: landscape first, then portrait */}
-        <div className="flex flex-col gap-10 sm:gap-12">
-          <div className="flex flex-wrap justify-center gap-6 sm:gap-8">
-            {landscape.map((cert) => renderCert(cert, 'h-auto sm:h-[180px] lg:h-[185px] xl:h-[230px]'))}
-          </div>
-          {portrait.length > 0 && (
-            <div className="flex flex-wrap justify-center gap-6 sm:gap-8">
-              {portrait.map((cert) => renderCert(cert, 'h-[300px] sm:h-[300px] xl:h-[340px]'))}
-            </div>
-          )}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 sm:gap-x-8 sm:gap-y-12">
+          {shown.map((cert) => (
+            <button
+              key={cert.id}
+              type="button"
+              onClick={() => setActiveCert(cert)}
+              className="flex cursor-pointer flex-col gap-3 text-left"
+            >
+              <span className="relative block aspect-[1600/1131] w-full overflow-hidden rounded-md bg-white/[0.04]">
+                <Image
+                  src={cert.imageUrl!}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 400px, 50vw"
+                  className="object-contain"
+                />
+              </span>
+              <span className="flex flex-col gap-1 font-[family-name:var(--font-body)]">
+                <span className="text-[14px] sm:text-[16px] font-semibold leading-snug text-white">{cert.title}</span>
+                <span className="text-[13px] sm:text-[14px] leading-snug text-[#9CA3AF]">
+                  {cert.organization} · {cert.year.slice(-4)}
+                </span>
+              </span>
+            </button>
+          ))}
         </div>
+
+        {certificates.length > INITIAL_COUNT && (
+          <div className="flex justify-center mt-12">
+            <button
+              type="button"
+              onClick={() => setShowAll(!showAll)}
+              aria-expanded={showAll}
+              className="cursor-pointer rounded-lg border border-white/15 bg-white/5 px-5 py-2.5 text-[14px] text-[#D1D5DB] transition-colors duration-200 hover:border-white/30 hover:bg-white/10 hover:text-white"
+              style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
+            >
+              {showAll ? t('ui.read_less') : `${t('certificates.show_all')} (${certificates.length})`}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Lightbox Modal */}

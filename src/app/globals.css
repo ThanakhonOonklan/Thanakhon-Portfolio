@@ -20,7 +20,7 @@
   /* Text */
   --text-primary: #F5F5F5;
   --text-secondary: #A0A0A0;
-  --text-muted: #555555;
+  --text-muted: #8B929C;
 
   /* Borders */
   --border: rgba(255, 255, 255, 0.08);
@@ -45,7 +45,7 @@
   --text-headline: clamp(2rem, 4vw, 4rem);
   --text-title: clamp(1.25rem, 2vw, 2rem);
   --text-body: clamp(1rem, 1.2vw, 1.25rem);
-  --text-caption: clamp(0.75rem, 1vw, 0.875rem);
+  --text-caption: clamp(0.8125rem, 1vw, 0.875rem);
   --text-label: clamp(0.625rem, 0.8vw, 0.75rem);
 
   /* Spacing Scale — cinematic rhythm */

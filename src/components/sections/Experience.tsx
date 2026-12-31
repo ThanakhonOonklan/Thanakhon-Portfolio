@@ -60,40 +60,23 @@ const EXPERIENCE_IMAGE_SETS: Record<number, string[]> = {
 function AutoImageSlider({
   images,
   alt,
-  year,
   onImageClick,
   intervalMs = 3500,
 }: {
   images: string[];
   alt: string;
-  year: string;
   onImageClick: (img: string) => void;
   intervalMs?: number;
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
-    if (!images || images.length <= 1) return;
+    if (images.length <= 1) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % images.length);
     }, intervalMs);
     return () => clearInterval(interval);
   }, [images, intervalMs]);
-
-  if (!images || images.length === 0) {
-    return (
-      <div className="relative w-full aspect-[16/10] flex items-center justify-center overflow-hidden">
-        <div className="w-full h-full flex flex-col items-center justify-center gap-2">
-          <svg className="w-8 h-8 opacity-20 text-white" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
-          </svg>
-          <span className="font-[family-name:var(--font-heading)] text-white/20 font-en-heading select-none text-2xl tracking-widest uppercase">
-            {year}
-          </span>
-        </div>
-      </div>
-    );
-  }
 
   const currentImg = images[currentIndex];
 
@@ -118,7 +101,7 @@ function AutoImageSlider({
 
         {/* Counter Badge */}
         {images.length > 1 && (
-          <div className="absolute bottom-3 right-3 z-20 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-md border border-white/20 text-[10px] font-mono text-white/80 select-none">
+          <div className="absolute bottom-3 right-3 z-20 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-md border border-white/20 text-[12px] font-mono text-white/80 select-none">
             {currentIndex + 1} / {images.length}
           </div>
         )}
@@ -177,7 +160,7 @@ export default function Experience() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 xl:px-4">
         {/* Section Header */}
         <div className="mb-12 sm:mb-16">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2 gsap-reveal">
+          <span className="block text-[13px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF] font-mono mb-2 gsap-reveal">
             {t('experience.label')}
           </span>
           <h2
@@ -265,21 +248,21 @@ export default function Experience() {
 
                         {/* Description / Responsibilities */}
                         <div>
-                          <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF] font-mono mb-3">
+                          <span className="block text-[13px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF] font-mono mb-3">
                             {t('experience.description_label')}
                           </span>
                           <ul className="flex flex-col gap-2">
                             {exp.description.map((item, i) => (
                               <li
                                 key={i}
-                                className="text-[#9CA3AF] leading-relaxed flex items-start gap-3"
+                                className="text-[#B4BAC4] leading-relaxed flex items-start gap-3"
                                 style={{
-                                  fontSize: '15px',
+                                  fontSize: '16px',
                                   fontWeight: 400,
                                   fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)',
                                 }}
                               >
-                                <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-white/20" />
+                                <span className="w-1.5 h-1.5 rounded-full mt-2.5 shrink-0 bg-white/40" />
                                 {item}
                               </li>
                             ))}
@@ -289,7 +272,7 @@ export default function Experience() {
                         {/* Skills with TechIcon */}
                         {exp.skills && exp.skills.length > 0 && (
                           <div className="pt-2">
-                            <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF] font-mono mb-3">
+                            <span className="block text-[13px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF] font-mono mb-3">
                               {t('experience.skills_label')}
                             </span>
                             <div className="flex flex-wrap items-center gap-3">
@@ -302,15 +285,16 @@ export default function Experience() {
                       </div>
 
                       {/* Single Auto-Transitioning Framed Image Box (Right sub-col on desktop, order-1 on mobile) */}
-                      <div className="md:col-span-5 flex items-center justify-center order-1 md:order-2">
-                        <AutoImageSlider
-                          images={images}
-                          alt={`${exp.role} - ${exp.company}`}
-                          year={exp.year}
-                          onImageClick={(img) => setLightboxData({ images, index: images.indexOf(img) })}
-                          intervalMs={interval}
-                        />
-                      </div>
+                      {images.length > 0 && (
+                        <div className="md:col-span-5 flex items-center justify-center order-1 md:order-2">
+                          <AutoImageSlider
+                            images={images}
+                            alt={`${exp.role} - ${exp.company}`}
+                            onImageClick={(img) => setLightboxData({ images, index: images.indexOf(img) })}
+                            intervalMs={interval}
+                          />
+                        </div>
+                      )}
 
                     </div>
                   </div>

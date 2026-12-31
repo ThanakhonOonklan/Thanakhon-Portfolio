@@ -86,7 +86,7 @@ export function TechIcon({ tech }: TechIconProps) {
   // If no official SkillIcon exists and no custom icon, render a clean badge
   if (!iconSlug && !customIconUrl) {
     return (
-      <span className="inline-flex items-center text-[12px] font-mono font-medium text-[#9CA3AF] px-3 py-1 bg-white/5 border border-white/10 rounded-lg hover:border-white/20 hover:text-white transition-colors select-none">
+      <span className="inline-flex items-center text-[13px] font-mono font-medium text-[#9CA3AF] px-3 py-1 bg-white/5 border border-white/10 rounded-lg hover:border-white/20 hover:text-white transition-colors select-none">
         {tech}
       </span>
     );
@@ -109,7 +109,7 @@ export function TechIcon({ tech }: TechIconProps) {
       />
 
       {/* Hover Tooltip */}
-      <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover/tech:opacity-100 transition-opacity duration-150 bg-[#111111] text-white text-[11px] font-[family-name:var(--font-body)] px-2 py-0.5 rounded border border-white/20 whitespace-nowrap z-40 shadow-xl">
+      <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover/tech:opacity-100 transition-opacity duration-150 bg-[#111111] text-white text-[13px] font-[family-name:var(--font-body)] px-2 py-0.5 rounded border border-white/20 whitespace-nowrap z-40 shadow-xl">
         {tech}
       </span>
     </div>

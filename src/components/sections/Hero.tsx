@@ -13,7 +13,6 @@ export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const nameRef = useRef<HTMLDivElement>(null);
   const textContainerRef = useRef<HTMLDivElement>(null);
-  const scrollIndicatorRef = useRef<HTMLDivElement>(null);
   const [imgError, setImgError] = useState(false);
 
   // Spotlight position lives in CSS variables (no React re-render per pointer move)
@@ -24,28 +23,13 @@ export default function Hero() {
     registerGSAP();
 
     const ctx = gsap.context(() => {
-      // 1. Text entrance animation
+      // Text entrance animation
       if (nameRef.current) {
         gsap.fromTo(
           nameRef.current,
           { opacity: 0, scale: 0.94, y: 20 },
           { opacity: 1, scale: 1, y: 0, duration: 1.4, ease: 'power3.out' }
         );
-      }
-
-      // 2. Scroll indicator fade on scroll
-      if (scrollIndicatorRef.current) {
-        gsap.to(scrollIndicatorRef.current, {
-          opacity: 0,
-          y: 20,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#hero',
-            start: 'top top',
-            end: '30% top',
-            scrub: true,
-          },
-        });
       }
     });
 
@@ -70,7 +54,7 @@ export default function Hero() {
       ref={sectionRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative h-screen min-h-[600px] sm:min-h-[750px] md:min-h-[850px] w-full flex items-end justify-center overflow-hidden select-none cursor-default"
+      className="relative h-svh min-h-[600px] w-full flex items-end justify-center overflow-hidden select-none cursor-default"
       style={{ backgroundColor: 'var(--bg-primary)', userSelect: 'none', WebkitUserSelect: 'none' }}
     >
       {/* Background Layer: 3 Concentric Circles (Responsive Scale) */}
@@ -86,7 +70,7 @@ export default function Hero() {
       {/* Giant Stroke Typography Behind Person (z-10) */}
       <div
         ref={nameRef}
-        className="absolute top-[28%] sm:top-[34%] md:top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center z-10 pointer-events-none select-none flex items-center justify-center whitespace-nowrap w-full px-2"
+        className="absolute top-[22%] lg:top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center z-10 pointer-events-none select-none flex items-center justify-center whitespace-nowrap w-full px-2"
       >
         <div ref={textContainerRef} className="relative inline-block max-w-full">
           {/* Base Layer: White Stroke Text */}
@@ -115,7 +99,8 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Foreground Layer: Person Portrait (z-20) */}
+      {/* Foreground Layer: Person Portrait (z-20). Sized by screen height: the top 22% of the picture is empty,
+          so the head always clears the menu. */}
       <div
         className="relative z-20 flex flex-col items-center justify-end pointer-events-none [mask-image:linear-gradient(to_bottom,black_85%,transparent_100%)]"
       >
@@ -123,12 +108,12 @@ export default function Hero() {
           <Image
             src="/images/profile/profile-3.jpg"
             alt="Thanakhon Oonklan"
-            width={600}
-            height={800}
+            width={800}
+            height={1076}
             priority
             onError={() => setImgError(true)}
             draggable={false}
-            className="h-[680px] sm:h-[720px] md:h-[760px] lg:h-[800px] w-auto max-w-none object-contain object-bottom drop-shadow-[0_25px_60px_rgba(0,0,0,0.9)] block select-none pointer-events-none"
+            className="h-[88svh] min-h-[528px] lg:h-[108svh] lg:min-h-[648px] max-h-[1200px] w-auto max-w-none object-contain object-bottom drop-shadow-[0_25px_60px_rgba(0,0,0,0.9)] block select-none pointer-events-none"
             style={{ userSelect: 'none', WebkitUserSelect: 'none', WebkitUserDrag: 'none' } as React.CSSProperties}
           />
         ) : (
@@ -136,17 +121,6 @@ export default function Hero() {
             <PortraitFallback />
           </div>
         )}
-      </div>
-
-      {/* Bottom Right: Minimal Scroll Down indicator */}
-      <div
-        ref={scrollIndicatorRef}
-        className="absolute bottom-8 right-6 sm:bottom-12 sm:right-10 z-30 flex flex-col items-center gap-3 select-none pointer-events-none"
-      >
-        <div className="w-px h-10 bg-gradient-to-b from-transparent via-white/30 to-white/70" />
-        <span className="text-[10px] text-white/50 tracking-[0.25em] font-en-body uppercase [writing-mode:vertical-rl]">
-          SCROLL DOWN
-        </span>
       </div>
     </section>
   );

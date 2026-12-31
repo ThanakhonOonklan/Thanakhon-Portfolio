@@ -3,7 +3,7 @@ import { Project } from '@/types';
 export const projects: Project[] = [
   {
     id: 5,
-    title: 'RalphGuard: In-silico Irritation and Toxicity Risk Screening Platform for Reducing Animal Testing Dependency',
+    title: 'RalphGuard',
     subtitle: 'ระบบประเมินความเสี่ยงการระคายเคืองและความเป็นพิษของสารเคมีด้วยแบบจำลองคอมพิวเตอร์ (in-silico) เพื่อลดการพึ่งพาการทดลองในสัตว์',
     whatIDid: [
       'รับผิดชอบด้าน Frontend Development ทั้งหมด เเละ 3D Visualization ด้วย React Three Fiber',

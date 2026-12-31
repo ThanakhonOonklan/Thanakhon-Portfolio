@@ -51,6 +51,11 @@ html[lang="th"] li {
   font-family: var(--font-thai), var(--font-body), sans-serif;
 }
 
+/* Wide letter spacing is for Latin capitals; it pulls Thai and Japanese words apart. */
+html:is([lang="th"], [lang="ja"]) span.uppercase:not(.font-en-heading, .font-en-body) {
+  letter-spacing: 0.02em;
+}
+
 /* --- Force English Font Utilities --- */
 /* Use these classes on elements that must ALWAYS render in English fonts,
    regardless of the active language (e.g. section titles, project names, dates). */

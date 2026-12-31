@@ -30,6 +30,15 @@
 
 /* --- Utility Classes --- */
 
+/* Hides the bar only; the row still scrolls by touch, wheel and keyboard. */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* Section container */
 .section-container {
   max-width: var(--max-width);

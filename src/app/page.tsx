@@ -3,7 +3,6 @@ import { WavyBackground } from '@/components/ui';
 import {
   Hero,
   Projects,
-  OtherSkills,
   Experience,
   Skills,
   Certificates,
@@ -22,9 +21,8 @@ export default function Home() {
         <WavyBackground />
         <div className="relative z-10">
           <About />
-          <Projects />
           <Experience />
-          <OtherSkills />
+          <Projects />
           <Skills />
           <Certificates />
           <VisitorNotes />

@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic';
 import { PortraitFallback } from '@/components/ui';
 import Image from 'next/image';
 import { certificates } from '@/data/certificates';
+import { archiveProjects } from '@/data/archiveProjects';
 
 const GitHubCalendar = dynamic(
   () => import('react-github-calendar').then((mod) => mod.GitHubCalendar),
@@ -50,7 +51,7 @@ export default function About() {
         {/* Top Tag & Main Headline */}
         <div className="mb-6 sm:mb-8">
           <span
-            className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] mb-2"
+            className="block text-[13px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF] mb-2"
             style={{ fontFamily: isEN ? 'var(--font-mono, monospace)' : 'var(--font-thai)' }}
           >
             {t('about.label')}
@@ -96,15 +97,6 @@ export default function About() {
                 {t('about.university')}
               </span>
             </div>
-
-            <a 
-              href={isEN ? '/resume/CV-Thanakhon-Oonklan-EN.pdf' : '/resume/CV-Thanakhon-Oonklan-TH.pdf'}
-              download={isEN ? 'CV-Thanakhon-Oonklan-EN.pdf' : 'CV-Thanakhon-Oonklan-TH.pdf'}
-              className="w-full max-w-[220px] bg-[#21262d] border border-[#363b42] text-[#c9d1d9] hover:bg-[#30363d] hover:text-white transition-colors h-8 text-xs font-medium rounded-md inline-flex items-center justify-center select-none"
-              style={{ fontFamily: 'var(--font-body)' }}
-            >
-              Download my resume
-            </a>
           </div>
 
           {/* Right Column: Name + Stats + Narrative (Center on mobile, Left on desktop) */}
@@ -131,7 +123,7 @@ export default function About() {
             <div className="flex items-center justify-center md:justify-start gap-6 sm:gap-10 pb-1 text-center md:text-left">
               <div>
                 <span
-                  className="block text-[10px] sm:text-[11px] uppercase tracking-wider text-[#9CA3AF] font-semibold mb-0.5"
+                  className="block text-[12px] sm:text-[13px] uppercase tracking-wider text-[#9CA3AF] font-semibold mb-0.5"
                   style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
                 >
                   {t('about.stat_projects_label')}
@@ -140,13 +132,13 @@ export default function About() {
                   className="font-en-body text-lg sm:text-xl font-bold text-white"
                   style={{ fontFamily: 'var(--font-body)' }}
                 >
-                  {t('about.stat_projects_val')}
+                  {archiveProjects.length}
                 </span>
               </div>
 
               <div>
                 <span
-                  className="block text-[10px] sm:text-[11px] uppercase tracking-wider text-[#9CA3AF] font-semibold mb-0.5"
+                  className="block text-[12px] sm:text-[13px] uppercase tracking-wider text-[#9CA3AF] font-semibold mb-0.5"
                   style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
                 >
                   {t('about.stat_certificates_label')}
@@ -161,7 +153,7 @@ export default function About() {
 
               <div>
                 <span
-                  className="block text-[10px] sm:text-[11px] uppercase tracking-wider text-[#9CA3AF] font-semibold mb-0.5"
+                  className="block text-[12px] sm:text-[13px] uppercase tracking-wider text-[#9CA3AF] font-semibold mb-0.5"
                   style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
                 >
                   {t('about.stat_education_label')}
@@ -181,7 +173,7 @@ export default function About() {
                 className="leading-relaxed whitespace-pre-line text-center md:text-left"
                 style={{
                   fontSize: '16px',
-                  color: '#9CA3AF',
+                  color: '#B4BAC4',
                   fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)',
                   fontWeight: 400,
                 }}
