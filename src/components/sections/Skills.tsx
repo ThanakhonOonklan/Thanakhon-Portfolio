@@ -3,6 +3,7 @@
 
 import { skills } from '@/data/skills';
 import { useTranslation, useLocale } from '@/hooks';
+import OtherSkills from './OtherSkills';
 
 export default function Skills() {
   const { t } = useTranslation();
@@ -24,7 +25,7 @@ export default function Skills() {
 
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2">
+          <span className="block text-[13px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF] font-mono mb-2">
             {t('skills_section.label')}
           </span>
           <h2
@@ -39,7 +40,7 @@ export default function Skills() {
         <div className="mb-14 sm:mb-16">
           <div className="flex items-center justify-center gap-3 mb-8 sm:mb-10">
             <span className="w-8 sm:w-12 h-px bg-white/10" />
-            <span className="text-[12px] sm:text-[13px] font-mono uppercase tracking-[0.2em] text-[#9CA3AF]">
+            <span className="text-[13px] sm:text-[14px] font-mono uppercase tracking-[0.2em] text-[#9CA3AF]">
               {isEN ? 'Development & Technologies' : 'การพัฒนาและเทคโนโลยี'}
             </span>
             <span className="w-8 sm:w-12 h-px bg-white/10" />
@@ -80,7 +81,7 @@ export default function Skills() {
         <div className="pt-10 sm:pt-12 border-t border-white/[0.06]">
           <div className="flex items-center justify-center gap-3 mb-8 sm:mb-10">
             <span className="w-8 sm:w-12 h-px bg-white/10" />
-            <span className="text-[12px] sm:text-[13px] font-mono uppercase tracking-[0.2em] text-[#9CA3AF]">
+            <span className="text-[13px] sm:text-[14px] font-mono uppercase tracking-[0.2em] text-[#9CA3AF]">
               {isEN ? 'Productivity & Creative Tools' : 'เครื่องมือการทำงานและการออกแบบ'}
             </span>
             <span className="w-8 sm:w-12 h-px bg-white/10" />
@@ -117,6 +118,7 @@ export default function Skills() {
           </div>
         </div>
 
+        <OtherSkills />
       </div>
     </section>
   );

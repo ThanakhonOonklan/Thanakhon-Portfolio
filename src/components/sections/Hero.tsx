@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { gsap } from 'gsap';
 import { registerGSAP } from '@/lib/gsap';
 import { PortraitFallback } from '@/components/ui';
+import { useLocale, useTranslation } from '@/hooks';
+import { getLenis } from '@/providers/SmoothScrollProvider';
 
 const SPOTLIGHT_MASK =
   'radial-gradient(circle 280px at var(--mx, -1000px) var(--my, -1000px), black 35%, transparent 100%)';
@@ -15,6 +17,10 @@ export default function Hero() {
   const textContainerRef = useRef<HTMLDivElement>(null);
   const scrollIndicatorRef = useRef<HTMLDivElement>(null);
   const [imgError, setImgError] = useState(false);
+  const { t } = useTranslation();
+  const { isEN } = useLocale();
+  const resume = `CV-Thanakhon-Oonklan-${isEN ? 'EN' : 'TH'}.pdf`;
+  const font = isEN ? 'var(--font-body)' : 'var(--font-thai)';
 
   // Spotlight position lives in CSS variables (no React re-render per pointer move)
   const spotlightRef = useRef<HTMLSpanElement>(null);
@@ -138,15 +144,53 @@ export default function Hero() {
         )}
       </div>
 
-      {/* Bottom Right: Minimal Scroll Down indicator */}
-      <div
-        ref={scrollIndicatorRef}
-        className="absolute bottom-8 right-6 sm:bottom-12 sm:right-10 z-30 flex flex-col items-center gap-3 select-none pointer-events-none"
-      >
-        <div className="w-px h-10 bg-gradient-to-b from-transparent via-white/30 to-white/70" />
-        <span className="text-[10px] text-white/50 tracking-[0.25em] font-en-body uppercase [writing-mode:vertical-rl]">
-          SCROLL DOWN
-        </span>
+      {/* One screen tall: the section can be taller than the window, and the buttons must stay visible */}
+      <div className="absolute inset-x-0 top-0 z-30 h-svh max-h-full pointer-events-none">
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/85 to-transparent lg:hidden" />
+
+        <div className="relative mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-end px-4 pb-8 text-center sm:px-6 md:px-8 lg:items-start lg:text-left xl:px-4">
+          <div className="pointer-events-auto max-w-md lg:max-w-xs xl:max-w-md">
+            <span
+              className="mb-2 block text-[15px] font-semibold uppercase tracking-[0.12em] font-en-body"
+              style={{ color: 'var(--accent)' }}
+            >
+              {t('hero.caption')}
+            </span>
+            <p style={{ color: '#D1D5DB', fontSize: '16px', lineHeight: 1.6, fontFamily: font }}>{t('hero.intro')}</p>
+            <div className="mt-4 flex flex-wrap justify-center gap-3 lg:justify-start" style={{ fontFamily: font }}>
+              <a
+                href="#projects"
+                onClick={(e) => {
+                  const lenis = getLenis();
+                  if (!lenis) return;
+                  e.preventDefault();
+                  lenis.scrollTo('#projects');
+                }}
+                className="inline-flex h-11 items-center rounded-full border border-white bg-white px-6 text-[14px] font-semibold !text-black transition-colors duration-200 hover:bg-white/85"
+              >
+                {t('hero.cta_work')}
+              </a>
+              <a
+                href={`/resume/${resume}`}
+                download={resume}
+                className="inline-flex h-11 items-center rounded-full border border-white/30 bg-black/40 px-6 text-[14px] font-semibold transition-colors duration-200 hover:border-white/60"
+              >
+                {t('about.resume_link')}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Right: Minimal Scroll Down indicator */}
+        <div
+          ref={scrollIndicatorRef}
+          className="absolute bottom-8 right-10 hidden flex-col items-center gap-3 select-none lg:flex"
+        >
+          <div className="w-px h-10 bg-gradient-to-b from-transparent via-white/30 to-white/70" />
+          <span className="text-[12px] text-white/60 tracking-[0.25em] font-en-body uppercase [writing-mode:vertical-rl]">
+            SCROLL DOWN
+          </span>
+        </div>
       </div>
     </section>
   );

@@ -23,7 +23,7 @@ export default function Projects() {
 
           {/* Section Header */}
           <div className="mb-12 sm:mb-16">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9CA3AF] font-mono mb-2">
+            <span className="block text-[13px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF] font-mono mb-2">
               {t('projects.label')}
             </span>
             <h2
@@ -35,7 +35,7 @@ export default function Projects() {
           </div>
 
           {/* Projects List */}
-          <div className="flex flex-col gap-16 sm:gap-20">
+          <div className="flex flex-col gap-10 sm:gap-12">
             {projects.map((project, index) => (
               <ProjectCaseStudy
                 key={project.id}

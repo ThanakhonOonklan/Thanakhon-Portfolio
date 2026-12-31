@@ -18,8 +18,8 @@ interface NavItemConfig {
 
 const navConfig: NavItemConfig[] = [
   { name: 'About', href: '#about' },
-  { name: 'Projects', href: '#projects' },
   { name: 'Experience', href: '#experience' },
+  { name: 'Projects', href: '#projects' },
   { name: 'Certificates', href: '#certificates' },
   { name: 'Contact', href: '#contact' },
 ];
