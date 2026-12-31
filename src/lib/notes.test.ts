@@ -34,6 +34,9 @@ describe('validateNote', () => {
     for (const t of ['fuck', 'F U C K', 'f.u.c.k', 'shiiiit', 'ไอ้เหี้ย', 'เ ห ี้ ย', 'ควย']) {
       expect(err(validateNote('a', t))).toBe('blocked');
     }
+    for (const t of ['fucking', 'bullshit', 's h i t', 'S-H-I-T!', 'shitมาก', 'buy crypto now', 'free porn']) {
+      expect(err(validateNote('a', t)), t).toBe('blocked');
+    }
     expect(err(validateNote('shit', 'hello'))).toBe('blocked');
   });
 
@@ -41,6 +44,27 @@ describe('validateNote', () => {
     for (const t of ['Great portfolio, love the design', 'ขอบคุณครับ ผลงานดีมาก', 'Class assignment']) {
       expect(validateNote('a', t)).not.toHaveProperty('error');
     }
+  });
+
+  it('does not block names or phrases that only contain a blocked word', () => {
+    for (const name of ['Siriporn', 'Pornchai', 'Somporn Jaidee', 'Yamashita', 'Kinoshita Ken']) {
+      expect(validateNote(name, 'hi'), name).not.toHaveProperty('error');
+    }
+    for (const t of [
+      'for example, the robot',
+      'people who read this',
+      'you should push it further',
+      'Hello from Nigeria',
+      'I study cryptography',
+    ]) {
+      expect(validateNote('a', t), t).not.toHaveProperty('error');
+    }
+  });
+
+  it('stays fast on long repeated input', () => {
+    const start = performance.now();
+    for (const t of ['a', 's ', 'g', 'n.i.g.g.', 's.h.i.']) hasBlockedWord(t.repeat(500).slice(0, 500));
+    expect(performance.now() - start).toBeLessThan(200);
   });
 
   it('strips control and zero-width characters', () => {
