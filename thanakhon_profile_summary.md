@@ -108,7 +108,7 @@
 
 - ออกแบบและประกอบรถหุ่นยนต์ Omnidirectional 4 ล้อ Mecanum ควบคุมผ่านมือแบบ Wireless
 - ทำตั้งแต่ PCB fabrication → Hardware assembly → Firmware → Wireless Control คนเดียว
-- **ได้รับรางวัลที่ 2** จากการแข่งขัน
+- **ได้รับรางวัลชมเชย ระดับเหรียญทอง** จากการประกวดสิ่งประดิษฐ์ของคนรุ่นใหม่ จังหวัดสุพรรณบุรี
 
 **Stack:** Arduino · C++  
 **Links:** [GitHub](https://github.com/ThanakhonOonklan/esp32-gesture-car)
@@ -212,7 +212,7 @@
 | **ประสบการณ์ทำงาน** | Internship 2 เดือน + Freelance 1 ปี + Competition 2 เดือน |
 | **โปรเจ็คใน Portfolio** | 4 Projects |
 | **ใบประกาศ / รางวัล** | 7 รายการ |
-| **รางวัลสำคัญ** | NSC 2026 Finalist · WorldSkills Thailand 2026 · รางวัลเหรียญทอง ESP32 Robot |
+| **รางวัลสำคัญ** | NSC 2026 Finalist · WorldSkills Thailand 2026 · รางวัลชมเชย ระดับเหรียญทอง ESP32 Robot |
 | **จบการศึกษา** | KMUTNB (Prachinburi) — 2026 |
 
 ---
