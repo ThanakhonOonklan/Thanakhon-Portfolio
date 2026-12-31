@@ -1,5 +1,6 @@
 import { Certificate } from '@/types';
 
+// Newest first; the page shows them in this order.
 export const certificates: Certificate[] = [
   {
     id: 9,
@@ -23,11 +24,11 @@ export const certificates: Certificate[] = [
     imageUrl: '/images/certificates/NSC 2026_CertFinalistDeveloper_1438_ธนกรณ์ อ่อนกลั่น-1.webp',
   },
   {
-    id: 2,
-    title: 'Generative AI',
-    organization: 'Wireless Solution Asia Co., Ltd',
-    year: '25/04/2025',
-    imageUrl: '/images/certificates/Certificate-genrativeAI.webp',
+    id: 6,
+    title: 'Industrial Robot Control',
+    organization: 'Department of Skill Development',
+    year: '2026',
+    imageUrl: '/images/certificates/Certificate-Robotic.webp',
   },
   {
     id: 3,
@@ -37,12 +38,11 @@ export const certificates: Certificate[] = [
     imageUrl: '/images/certificates/Certificate-CyberSecurity.webp',
   },
   {
-    id: 4,
-    title: 'National Contest of the New Generation',
-    organization: 'Suphanburi Technical College',
-    year: '20/12/2023',
-    imageUrl: '/images/certificates/Certificate-ESP32RobotCar.webp',
-    isPortrait: true,
+    id: 2,
+    title: 'Generative AI',
+    organization: 'Wireless Solution Asia Co., Ltd',
+    year: '25/04/2025',
+    imageUrl: '/images/certificates/Certificate-genrativeAI.webp',
   },
   {
     id: 5,
@@ -52,12 +52,11 @@ export const certificates: Certificate[] = [
     imageUrl: '/images/certificates/Certificate-PCB_Design.webp',
   },
   {
-    id: 6,
-    title: 'Industrial Robot Control',
-    organization: 'Department of Skill Development',
-    year: '2026',
-    imageUrl: '/images/certificates/Certificate-Robotic.webp',
-    isPortrait: true,
+    id: 4,
+    title: 'New Generation Invention Contest, Suphanburi (Honorable Mention, Gold Level)',
+    organization: 'Office of the Vocational Education Commission',
+    year: '20/12/2023',
+    imageUrl: '/images/certificates/Certificate-ESP32RobotCar.webp',
   },
   {
     id: 7,
