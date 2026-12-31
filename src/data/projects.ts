@@ -199,7 +199,7 @@ export const projects: Project[] = [
       'ระบบสื่อสารไร้สายผ่าน Wi-Fi ระหว่าง Controller และตัวรถ',
     ],
     results: [
-      'ได้รับรางวัลที่ 2 จากการแข่งขัน',
+      'ได้รับรางวัลชมเชย ระดับเหรียญทอง จากการประกวดสิ่งประดิษฐ์ของคนรุ่นใหม่ จังหวัดสุพรรณบุรี',
       'ได้ทักษะการส่งข้อมูลของ ESP32 ตั้งแต่การผลิต PCB ประกอบ Hardware, เขียน Firmware จนถึง Wireless Control',
     ],
     images: [
@@ -221,7 +221,7 @@ export const projects: Project[] = [
       'Wireless communication via Wi-Fi between the Controller and the robot',
     ],
     resultsEn: [
-      'Won 2nd place in a competition',
+      'Received an Honorable Mention (Gold Level) at the New Generation Invention Contest, Suphanburi',
       'Gained comprehensive skills in ESP32 data transmission, spanning PCB fabrication, Hardware assembly, Firmware development, and Wireless Control.',
     ],
   },
