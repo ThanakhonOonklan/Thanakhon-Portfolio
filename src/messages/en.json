@@ -18,11 +18,11 @@
   },
   "hero": {
     "caption": "JUNIOR FULL STACK DEVELOPER",
-    "intro": "I build web applications at Japan System (Thailand), from the screens people use to the systems behind them.",
+    "intro": "Crafting robust full-stack web applications and seamless digital experiences with modern architecture, interactive design, and IoT solutions.",
     "tagline": "Crafting robust full-stack web applications and seamless digital experiences with modern architecture, interactive design, and IoT solutions.",
     "cta": "View My Work",
     "contact": "Get In Touch",
-    "cta_work": "View my work",
+    "cta_work": "View My Work",
     "cta_contact": "Get In Touch",
     "scroll": "Scroll"
   },
@@ -38,7 +38,7 @@
     "stat_education_label": "KMUTNB IT GRADUATED",
     "stat_education_val": "2026",
     "bio_heading": "About Me",
-    "bio_intro": "Hi! I am **Thanakhon Oonklan**, nicknamed **“JJ”**, a **Junior Full Stack Developer** at **Japan System (Thailand)**. I build web applications with Next.js, React, Node.js and TypeScript, and I also enjoy IoT and robotics projects.\n\nI graduated in 2026 from **King Mongkut's University of Technology North Bangkok (Prachinburi Campus)** with a Bachelor of Industrial Technology (Industrial Technology and Management).",
+    "bio_intro": "Hi! I am **Thanakhon Oonklan**, nicknamed **“JJ”**, a **Junior Full Stack Developer** at **Japan System (Thailand)**. I build web applications with Next.js, React, Node.js and TypeScript, and I also enjoy IoT and robotics projects. I graduated in 2026 from **King Mongkut's University of Technology North Bangkok (Prachinburi Campus)** with a Bachelor of Industrial Technology (Industrial Technology and Management).",
     "bio_edu_label": "Education",
     "bio_edu_desc": "King Mongkut's University of Technology North Bangkok (Prachinburi Campus), Bachelor of Industrial Technology Program in Industrial Technology and Management.",
     "bio_exp_label": "Experience",
@@ -46,7 +46,6 @@
     "bio_rec_label": "Recognition",
     "bio_rec_desc": "2nd Place Award in National Contest of the New Generation (ESP32 Robot Controller).",
     "resume_prefix": "Want to know more about my experience?",
-    "resume_link": "Download resume",
     "currently_label": "CURRENTLY",
     "currently_building_title": "Building",
     "currently_building_desc": "Web & digital projects",
@@ -191,8 +190,7 @@
   "contact": {
     "label": "Get In Touch",
     "title": "CONTACT",
-    "badge": "• CONTACT • CONTACT • CONTACT • CONTACT • CONTACT • CONTACT",
-    "desc": "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Feel free to reach out — let's build something great together.",
+    "desc": "Have a job or project in mind, or just want to swap ideas? Send me a message. I'm always happy to talk.",
     "exit": "Click anywhere to close this overlay",
     "links": [
       { "type": "email",    "label": "Email",     "value": "thanakhonyocj@gmail.com",                          "href": "https://mail.google.com/mail/?view=cm&to=thanakhonyocj@gmail.com" },

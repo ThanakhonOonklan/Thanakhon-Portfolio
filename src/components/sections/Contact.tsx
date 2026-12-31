@@ -140,49 +140,23 @@ export default function Contact() {
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 xl:px-4">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center">
 
-            {/* Avatar with Spinning Text Badge */}
-            <div className="flex justify-center items-center relative md:col-span-6">
-              <div className="relative w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] md:w-[380px] md:h-[380px] flex items-center justify-center">
-                <div className="absolute inset-0 w-full h-full animate-[spin_40s_linear_infinite] select-none pointer-events-none">
-                  <svg className="w-full h-full" viewBox="0 0 200 200">
-                    <defs>
-                      <path
-                        id="contactTextCircle"
-                        d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"
-                        fill="none"
-                      />
-                    </defs>
-                    <text className="fill-[color:var(--accent)] opacity-60 font-[family-name:var(--font-body)] text-[9.5px] uppercase tracking-[0.18em] font-medium">
-                      <textPath href="#contactTextCircle" startOffset="0%">
-                        {t('contact.badge')}
-                      </textPath>
-                    </text>
-                  </svg>
-                </div>
-
-                <div className="w-[180px] h-[180px] sm:w-[210px] sm:h-[210px] md:w-[250px] md:h-[250px] rounded-full overflow-hidden border-2 border-white/20 bg-neutral-900 shadow-2xl relative z-10 group backdrop-blur-md">
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none z-10" />
-
-                  {!imgError ? (
+            {/* Portrait standing in a circle, head above the rim */}
+            <div className="flex justify-center md:col-span-6">
+              <div className="relative w-[260px] h-[325px] sm:w-[300px] sm:h-[375px] md:w-[360px] md:h-[450px]">
+                <div className="absolute inset-x-0 bottom-0 aspect-square rounded-full border border-white/10 bg-gradient-to-b from-[#F28CA6]/45 to-[#F28CA6]/10" />
+                {!imgError && (
+                  <div className="absolute inset-0 overflow-hidden rounded-b-full">
                     <Image
                       src="/images/profile/profile-3.jpg"
-                      alt="Thanakhon Oonklan - Contact"
-                      fill
-                      sizes="(min-width: 768px) 250px, (min-width: 640px) 210px, 180px"
+                      alt="Thanakhon Oonklan"
+                      width={600}
+                      height={807}
                       onError={() => setImgError(true)}
-                      className="object-cover object-top"
+                      draggable={false}
+                      className="absolute left-1/2 top-[-32%] w-[134%] h-auto max-w-none -translate-x-1/2 select-none"
                     />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-neutral-950 to-neutral-900 flex flex-col items-center justify-center p-4">
-                      <svg className="w-10 h-10 text-white/30 mb-2 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                      </svg>
-                      <span className="text-[9px] text-[var(--accent)] font-mono uppercase tracking-wider text-center">
-                        Ready for Photo
-                      </span>
-                    </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -220,7 +194,7 @@ export default function Contact() {
 
               {/* Social Icon Row */}
               {links.length > 0 && (
-                <div className="flex items-center gap-5 mb-8 mx-auto md:mx-0">
+                <div className="flex items-center gap-5 mx-auto md:mx-0">
                   {links.map((link) => {
                     const Icon = ICON_MAP[link.type];
                     const color = COLOR_MAP[link.type] ?? 'var(--accent)';
@@ -258,19 +232,6 @@ export default function Contact() {
                   })}
                 </div>
               )}
-
-              {/* Resume Button */}
-              <div className="flex items-center justify-center md:justify-start">
-                <a
-                  href={isEN ? '/resume/CV-Thanakhon-Oonklan-EN.pdf' : '/resume/CV-Thanakhon-Oonklan-TH.pdf'}
-                  download={isEN ? 'CV-Thanakhon-Oonklan-EN.pdf' : 'CV-Thanakhon-Oonklan-TH.pdf'}
-                  className="inline-flex items-center gap-2 px-7 h-11 text-[13px] font-semibold tracking-[0.2em] uppercase rounded-full !bg-white !text-black border border-white hover:!bg-transparent hover:!text-white transition-colors duration-300 shadow-md cursor-pointer select-none"
-                  style={{ fontFamily: 'var(--font-body)' }}
-                >
-                  <span>Download Resume</span>
-                  <span className="text-sm">→</span>
-                </a>
-              </div>
             </div>
 
           </div>

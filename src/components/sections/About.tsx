@@ -97,15 +97,6 @@ export default function About() {
                 {t('about.university')}
               </span>
             </div>
-
-            <a 
-              href={isEN ? '/resume/CV-Thanakhon-Oonklan-EN.pdf' : '/resume/CV-Thanakhon-Oonklan-TH.pdf'}
-              download={isEN ? 'CV-Thanakhon-Oonklan-EN.pdf' : 'CV-Thanakhon-Oonklan-TH.pdf'}
-              className="w-full max-w-[220px] bg-[#21262d] border border-[#363b42] text-[#c9d1d9] hover:bg-[#30363d] hover:text-white transition-colors h-10 text-[14px] font-medium rounded-md inline-flex items-center justify-center select-none"
-              style={{ fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)' }}
-            >
-              {t('about.resume_link')}
-            </a>
           </div>
 
           {/* Right Column: Name + Stats + Narrative (Center on mobile, Left on desktop) */}
@@ -177,12 +168,11 @@ export default function About() {
             </div>
 
             {/* Bio Narrative */}
-            <div className="flex flex-col mt-2 text-left">
+            <div className="flex flex-col mt-2 text-center md:text-left">
               <p
-                className="max-w-[68ch] whitespace-pre-line"
+                className="leading-relaxed whitespace-pre-line text-center md:text-left"
                 style={{
                   fontSize: '16px',
-                  lineHeight: 1.8,
                   color: '#B4BAC4',
                   fontFamily: isEN ? 'var(--font-body)' : 'var(--font-thai)',
                   fontWeight: 400,
